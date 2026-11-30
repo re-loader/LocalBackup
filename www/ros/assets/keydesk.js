@@ -2,12 +2,17 @@
  * Reload OS Account's (the same one in this browser as the account page and Studio: one key in localStorage); whether
  * that account may use the desk is the server's word (its list of admins). The keys come only in the answers to the
  * signed-in admin and stay hidden on the page until "Show the keys" is ticked. Apps given to accounts are the account
- * server's (api/account/admin/apps, its own ADMIN_EMAILS): the section shows only to someone on that list. */
+ * server's (api/account/admin/apps, its own ADMIN_EMAILS): the section shows only to someone on that list.
+ * The keys and the accounts are asked for a page at a time (PAGE lines), by what Find and the choices beside it say:
+ * the servers look, and the page holds what it shows - not every key and every account there is. The query goes in
+ * the request's body (POST .../keys/find, .../admin/find): a piece of a key or an address is in no logged URL. A
+ * server from before those calls (404) is asked for the whole list as before, and the page finds and cuts it here. */
 (function () {
   var box = document.getElementById('desk');
   if (!box) return;
   var ROOT = box.dataset.root, ACCOUNT = ROOT + 'api/account', DESK = ROOT + 'api/shop/admin', KEY = 'ros-studio-account';
   var account = null, keys = [], made = [], MAX_ROWS = 300;
+  var PAGE = 50;                                    // keys / accounts asked for and shown at a time
   var $ = function (id) { return document.getElementById(id); };
   var SAY = { sign_in: 'Sign in again', not_admin: 'This account is not on the key desk\'s list', bad_note: 'Say who the keys are for',
     bad_count: '1 to 100 keys at a time', rate_limited: 'Too many for today: ask for a higher limit, or wait', bad_key: 'Not a product key',
@@ -65,6 +70,7 @@
     '{0} key(s) for: {1} ({2})': '{0} key สำหรับ: {1} ({2})', 'Take back': 'ยกเลิกการเพิกถอน', 'Revoke': 'เพิกถอน',
     'Revoke key #{0}? It activates nothing any more - {1} keeps the license it got.': 'เพิกถอน key #{0}? key นี้จะ activate ไม่ได้อีก - {1} ยังใช้ license ที่ได้ไปแล้วต่อได้',
     'Revoke key #{0}? It activates nothing any more.': 'เพิกถอน key #{0}? key นี้จะ activate ไม่ได้อีก',
+    'Back': 'ก่อนหน้า', 'Next': 'ถัดไป', '{0} - {1} of {2}': '{0} - {1} จาก {2}',
     'The first {0} of {1}: narrow it down with Find.': 'แสดง {0} รายการแรกจาก {1}: ใช้ช่องค้นหาเพื่อกรอง', 'No key here.': 'ไม่มี key',
     'unused': 'ยังไม่ใช้', 'used': 'ใช้แล้ว', 'revoked': 'เพิกถอนแล้ว', 'paid': 'ชำระแล้ว', 'pending': 'รอชำระ', 'expired': 'หมดเวลา', 'TAX INVOICE': 'ใบกำกับภาษี',
     'sent {0}': 'ส่งแล้ว {0}', 'NOT SENT': 'ยังไม่ได้ส่ง', 'Mail again': 'ส่งอีเมลอีกครั้ง', 'On its way': 'กำลังส่ง',
@@ -164,6 +170,26 @@
     if (note != null) $('desk-no').textContent = note;
   }
   var day = function (iso) { return iso ? iso.slice(0, 10) : ''; };
+  /* Under a list: nothing found (none), or - when it is longer than the page - back, where the page is in what was
+   * found, on. go(at): ask for the page that starts at the at-th line. */
+  function pager(box, at, n, total, none, go) {
+    box.replaceChildren();
+    if (!total) { box.textContent = none; return; }
+    if (total <= n && !at) return;
+    var back = el('button', 'acct-link', '‹ ' + T('Back')), on = el('button', 'acct-link', T('Next') + ' ›');
+    back.type = on.type = 'button';
+    back.disabled = at <= 0;
+    on.disabled = at + n >= total;
+    back.addEventListener('click', function () { go(Math.max(0, at - PAGE)); });
+    on.addEventListener('click', function () { go(at + PAGE); });
+    box.appendChild(back);
+    box.appendChild(el('span', 'desk-page', T('{0} - {1} of {2}', at + 1, at + n, total)));
+    box.appendChild(on);
+  }
+  function soon(fn) {                               // fn a moment after the last key typed, not at every one
+    var t = 0;
+    return function () { clearTimeout(t); t = setTimeout(fn, 300); };
+  }
   var hide = function (k) { return k.slice(0, 4) + '-····-····-····'; };
 
   // ---------------------------------------------------------------- who
@@ -200,6 +226,8 @@
     api(ACCOUNT, 'POST', '/logout').catch(function () { /* signed out here anyway */ }).then(function () {
       setAccount(null);
       keys = made = accounts = storeApps = [];
+      keysAll = acctAll = null;
+      keysAt = keysTotal = acctAt = acctTotal = 0;
       $('desk-store').hidden = true;
       pickFile(null);
       $('desk-keys').tBodies[0].replaceChildren();
@@ -227,7 +255,7 @@
       $('desk-made-copy').textContent = T('Copy');
       $('desk-made').hidden = false;
       $('desk-note').value = '';
-      load();
+      load(0);
     }, function (x) { $('desk-new-err').textContent = x.message; }).then(function () { go.disabled = false; });
   });
   var madeText = function () { return made.map(function (k) { return k.key; }).join('\n') + '\n'; };
@@ -244,18 +272,26 @@
 
   // ---------------------------------------------------------------- the keys, the orders
 
-  function drawKeys() {
-    var find = $('desk-find').value.trim().toLowerCase().replace(/^#/, ''), state = $('desk-state').value, show = $('desk-show').checked;
-    var flat = find.replace(/[\s-]/g, '');
-    var rows = keys.filter(function (k) {
+  var keysAt = 0, keysTotal = 0;                    // where the keys shown start in what the query found, and how many it found
+  var keysAll = null;                               // every key, from a server from before the pages: found and cut here
+  function keysHere() {                             // (as the server finds them: server/license/lib/admin.js, listKeys)
+    var text = $('desk-find').value.trim().toLowerCase(), find = text.replace(/^#/, ''), flat = find.replace(/[\s-]/g, '');
+    var number = /^#\d+$/.test(text), state = $('desk-state').value;
+    var rows = keysAll.filter(function (k) {
       if (state && k.state !== state) return false;
       if (!find) return true;
+      if (number) return String(k.id) === find;
       return String(k.id) === find || (k.note || '').toLowerCase().indexOf(find) >= 0 || (k.device || '').toLowerCase().indexOf(find) >= 0 ||
         (flat.length >= 4 && k.key.replace(/-/g, '').toLowerCase().indexOf(flat) >= 0);
     });
+    keysTotal = rows.length;
+    keys = rows.slice(keysAt, keysAt + PAGE);
+  }
+  function drawKeys() {
+    var show = $('desk-show').checked;
     var body = $('desk-keys').tBodies[0];
     body.replaceChildren();
-    rows.slice(0, MAX_ROWS).forEach(function (k) {
+    keys.forEach(function (k) {
       var tr = el('tr');
       tr.appendChild(el('td', null, '#' + k.id));
       tr.appendChild(el('td', 'desk-key', show ? k.key : hide(k.key)));
@@ -274,7 +310,7 @@
       tr.appendChild(act);
       body.appendChild(tr);
     });
-    $('desk-keys-more').textContent = rows.length > MAX_ROWS ? T('The first {0} of {1}: narrow it down with Find.', MAX_ROWS, rows.length) : rows.length ? '' : T('No key here.');
+    pager($('desk-keys-more'), keysAt, keys.length, keysTotal, T('No key here.'), load);
   }
   function drawOrders(orders) {
     var body = $('desk-orders').tBodies[0];
@@ -301,14 +337,26 @@
       body.appendChild(tr);
     });
   }
-  function load() {
+  /* load(at): the page of the keys that starts at the at-th of what Find and State find; load() - after a deed, or
+   * Reload - the page that is shown, asked for again */
+  function load(at) {
+    var turned = typeof at === 'number';
+    if (turned) keysAt = at;
     $('desk-err').textContent = '';
-    api(DESK, 'GET', '/keys').then(function (r) {
-      keys = r.keys;
-      $('desk-keys-count').textContent = T('{0} unused · {1} used · {2} revoked', r.unused, r.used, r.revoked);
+    var counts = function (r) { $('desk-keys-count').textContent = T('{0} unused · {1} used · {2} revoked', r.unused, r.used, r.revoked); };
+    var whole = function () { return api(DESK, 'GET', '/keys').then(function (r) { keysAll = r.keys; counts(r); }); };
+    (keysAll ? (turned ? Promise.resolve() : whole())
+      : api(DESK, 'POST', '/keys/find', { q: $('desk-find').value.trim(), state: $('desk-state').value, offset: keysAt, limit: PAGE }).then(function (r) {
+        keys = r.keys;
+        keysTotal = r.total;
+        counts(r);
+      }, function (x) { if (x.status !== 404) throw x; return whole(); })
+    ).then(function () {
+      if (keysAll) keysHere();
+      if (!keys.length && keysTotal && keysAt) return load(Math.floor((keysTotal - 1) / PAGE) * PAGE);     // the list got shorter: its last page
       drawKeys();
-    }, function (x) { if (x.status === 401 || x.status === 403) return start(); $('desk-err').textContent = x.message; });
-    if (!$('desk-shop').hidden) api(DESK, 'GET', '/orders').then(function (r) { drawOrders(r.orders); }, function () { /* the keys' error says it */ });
+    }).catch(function (x) { if (x.status === 401 || x.status === 403) return start(); $('desk-err').textContent = x.message; });
+    if (!turned && !$('desk-shop').hidden) api(DESK, 'GET', '/orders').then(function (r) { drawOrders(r.orders); }, function () { /* the keys' error says it */ });
   }
   // ---------------------------------------------------------------- the apps on the update server
 
@@ -491,6 +539,20 @@
   // ---------------------------------------------------------------- apps given to accounts (the account server's)
 
   var accounts = [];
+  var acctAt = 0, acctTotal = 0, acctCount = 0, acctGiven = 0;   // the page shown in what was found; every account, and those with apps
+  var acctAll = null;                               // every account, from a server from before the pages: found and cut here
+  function accountsHere() {
+    var find = $('desk-apps-find').value.trim().toLowerCase(), all = $('desk-apps-all').checked;
+    var rows = acctAll.filter(function (a) {
+      if (!all && !a.apps.length && !find) return false;
+      return !find || a.email.toLowerCase().indexOf(find) >= 0 || (a.name || '').toLowerCase().indexOf(find) >= 0 ||
+        a.apps.some(function (x) { return x.indexOf(find) >= 0; });
+    });
+    acctTotal = rows.length;
+    accounts = rows.slice(acctAt, acctAt + PAGE);
+    acctCount = acctAll.length;
+    acctGiven = acctAll.filter(function (a) { return a.apps.length; }).length;
+  }
   /* Give: the apps on the update server to choose from, "Another id" for one that is not there yet; without that
    * list (a server from before it) the id is typed */
   function drawPick() {
@@ -523,15 +585,10 @@
   }
   $('desk-give-pick').addEventListener('change', function () { pickChanged(); if (this.value === '*') $('desk-give-app').focus(); });
   function drawAccounts() {
-    var find = $('desk-apps-find').value.trim().toLowerCase(), all = $('desk-apps-all').checked;
-    var rows = accounts.filter(function (a) {
-      if (!all && !a.apps.length && !find) return false;
-      return !find || a.email.toLowerCase().indexOf(find) >= 0 || (a.name || '').toLowerCase().indexOf(find) >= 0 ||
-        a.apps.some(function (x) { return x.indexOf(find) >= 0; });
-    });
+    var find = $('desk-apps-find').value.trim(), all = $('desk-apps-all').checked;
     var body = $('desk-accounts').tBodies[0];
     body.replaceChildren();
-    rows.slice(0, MAX_ROWS).forEach(function (a) {
+    accounts.forEach(function (a) {
       var tr = el('tr');
       tr.appendChild(el('td', 'desk-wrap', a.email + (a.disabled ? ' (' + T('disabled') + ')' : !a.verified ? ' (' + T('not confirmed') + ')' : '')));
       tr.appendChild(el('td', null, a.name));
@@ -582,14 +639,21 @@
       if (shown[a.email]) body.appendChild(devicesRow(a.email, shown[a.email]));
       if (shownProjects[a.email]) body.appendChild(projectsRow(a.email, shownProjects[a.email]));
     });
-    var given = accounts.filter(function (a) { return a.apps.length; }).length;
-    $('desk-apps-count').textContent = T('{0} account(s) · {1} with apps of their own', accounts.length, given);
-    $('desk-apps-more').textContent = rows.length > MAX_ROWS ? T('The first {0} of {1}: narrow it down with Find.', MAX_ROWS, rows.length)
-      : rows.length ? '' : all || find ? T('No account here.') : T('No account has an app of its own yet.');
-    var list = $('desk-emails');
-    list.replaceChildren();
-    accounts.forEach(function (a) { var o = el('option'); o.value = a.email; list.appendChild(o); });
+    $('desk-apps-count').textContent = T('{0} account(s) · {1} with apps of their own', acctCount, acctGiven);
+    pager($('desk-apps-more'), acctAt, accounts.length, acctTotal, all || find ? T('No account here.') : T('No account has an app of its own yet.'), loadAccounts);
+    if (!$('desk-give-email').value.trim()) emails(acctAll || accounts);
   }
+  /* the addresses the Give form offers: the accounts shown - and, as one is typed, those the server finds for it */
+  function emails(list) {
+    var box = $('desk-emails');
+    box.replaceChildren();
+    list.slice(0, MAX_ROWS).forEach(function (a) { var o = el('option'); o.value = a.email; box.appendChild(o); });
+  }
+  $('desk-give-email').addEventListener('input', soon(function () {
+    var typed = $('desk-give-email').value.trim();
+    if (acctAll || typed.length < 2) return;
+    api(ACCOUNT, 'POST', '/admin/find', { q: typed, limit: 8 }).then(function (r) { emails(r.accounts); }, function () { /* no hints then */ });
+  }));
   /* ---- managing an account (the account server's admin calls: a server from before them has no lastLogin) */
   var shown = {};                                   // email -> its devices, while the row is open
   function manage(a) {
@@ -707,13 +771,28 @@
     }, function (x) { $('desk-acct-err').textContent = x.message; }).then(function () { go.disabled = false; });
   });
 
-  function loadAccounts() {
-    return api(ACCOUNT, 'GET', '/admin/apps').then(function (r) {
-      accounts = r.accounts;
-      $('desk-acct-new').hidden = !accounts.length || accounts[0].lastLogin === undefined;
+  /* loadAccounts(at): the page of the accounts that starts at the at-th of what Find and the box beside it find;
+   * loadAccounts() - after a deed, or Reload - the page that is shown, asked for again */
+  function loadAccounts(at) {
+    var turned = typeof at === 'number';
+    if (turned) acctAt = at;
+    var find = $('desk-apps-find').value.trim();
+    var whole = function () { return api(ACCOUNT, 'GET', '/admin/apps').then(function (r) { acctAll = r.accounts; }); };
+    return (acctAll ? (turned ? Promise.resolve() : whole())
+      : api(ACCOUNT, 'POST', '/admin/find', { q: find, given: !find && !$('desk-apps-all').checked, offset: acctAt, limit: PAGE }).then(function (r) {
+        accounts = r.accounts;
+        acctTotal = r.total;
+        acctCount = r.count;
+        acctGiven = r.withApps;
+      }, function (x) { if (x.status !== 404) throw x; return whole(); })
+    ).then(function () {
+      if (acctAll) accountsHere();
+      if (!accounts.length && acctTotal && acctAt) return loadAccounts(Math.floor((acctTotal - 1) / PAGE) * PAGE);    // the list got shorter: its last page
+      /* making an account: on a server that manages them (one from before that has no lastLogin in its lines) */
+      $('desk-acct-new').hidden = acctAll ? !acctAll.length || acctAll[0].lastLogin === undefined : false;
       $('desk-apps').hidden = false;
       drawAccounts();
-    }, function (x) {
+    }).catch(function (x) {
       if (x.status === 404 || x.status === 403) { $('desk-apps').hidden = true; return; }   // not on the account server's list
       $('desk-apps').hidden = false;
       $('desk-give-err').textContent = x.message;
@@ -724,6 +803,7 @@
     return api(ACCOUNT, 'POST', '/admin/apps', { email: email, app: app, give: yes }).then(function (r) {
       accounts.forEach(function (a) { if (a.email === r.email) a.apps = r.apps; });
       drawAccounts();
+      loadAccounts();                               // the numbers at the top, and an account that is not on this page
       return r;
     }, function (x) { $('desk-give-err').textContent = x.message; throw x; });
   }
@@ -735,8 +815,9 @@
     give(email, app, true).then(function () { $('desk-give-app').value = ''; if ($('desk-give-pick').value !== '*') $('desk-give-pick').value = ''; }, function () { /* said */ })
       .then(function () { go.disabled = false; });
   });
-  ['desk-apps-find', 'desk-apps-all'].forEach(function (id) { $(id).addEventListener('input', drawAccounts); });
-  $('desk-apps-reload').addEventListener('click', loadAccounts);
+  $('desk-apps-find').addEventListener('input', soon(function () { loadAccounts(0); }));
+  $('desk-apps-all').addEventListener('input', function () { loadAccounts(0); });
+  $('desk-apps-reload').addEventListener('click', function () { loadAccounts(); });
 
   // ---------------------------------------------------------------- the log: what was done at the desk, on both servers
 
@@ -772,8 +853,10 @@
   $('desk-log-reload').addEventListener('click', loadLog);
   $('desk-log-find').addEventListener('input', drawLog);
 
-  ['desk-find', 'desk-state', 'desk-show'].forEach(function (id) { $(id).addEventListener('input', drawKeys); });
-  $('desk-reload').addEventListener('click', load);
+  $('desk-find').addEventListener('input', soon(function () { load(0); }));
+  $('desk-state').addEventListener('input', function () { load(0); });
+  $('desk-show').addEventListener('input', drawKeys);
+  $('desk-reload').addEventListener('click', function () { load(); });
 
   start();
 })();

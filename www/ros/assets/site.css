@@ -348,6 +348,8 @@ esp-web-install-button[hidden] { display: none; }
 .acct-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
 .acct-link { background: none; border: 0; padding: 0; color: var(--accent); }
 .acct-link:hover { text-decoration: underline; }
+.acct-link:disabled { color: var(--muted); text-decoration: none; cursor: default; }
+.desk-page { margin: 0 12px; }                     /* the key desk: where a list's page is, between Back and Next */
 .acct-err { color: var(--err); min-height: 1.2em; margin: 0 0 12px; }
 .acct-err:empty { min-height: 0; margin: 0; }
 .acct-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 20px; }
