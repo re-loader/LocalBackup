@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Account · Reload OS</title>
-<meta name="description" content="Your Reload OS Account: sign in, add a device by the code on its screen, see what each device runs and get a mail when an update is out. The same account as Reload OS Studio.">
+<meta name="description" content="Your Reload OS Account: sign in, add a device by the code on its screen, see what each device runs and how it is, update it and change its settings, and get a mail when an update is out. The same account as Reload OS Studio.">
 <link rel="canonical" href="https://server.re-loader.com/ros/en/account.html">
 <meta property="og:title" content="Account · Reload OS">
-<meta property="og:description" content="Your Reload OS Account: sign in, add a device by the code on its screen, see what each device runs and get a mail when an update is out. The same account as Reload OS Studio.">
+<meta property="og:description" content="Your Reload OS Account: sign in, add a device by the code on its screen, see what each device runs and how it is, update it and change its settings, and get a mail when an update is out. The same account as Reload OS Studio.">
 <meta property="og:image" content="https://server.re-loader.com/ros/assets/shots/launcher.png">
 <meta name="theme-color" content="#0A0E17">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
-<link rel="stylesheet" href="../assets/site.css?v=6735a44019">
+<link rel="stylesheet" href="../assets/site.css?v=0da1618595">
 <script>try{var t=localStorage.getItem('ros-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -41,8 +41,8 @@
     <p class="eyebrow">Account</p>
     <h1>Reload OS Account</h1>
     <p class="lead">One account for your devices and for Studio. Add a device by the code on its screen, see what each
-      one runs, and get a mail when an update is out. It is optional: a device works, updates and activates without
-      an account.</p>
+      one runs and how it is, update it and change its settings from here, and get a mail when an update is out or a
+      device needs a look. It is optional: a device works, updates and activates without an account.</p>
   </div>
 </section>
 
@@ -111,7 +111,7 @@
       </div>
       <div class="tab-pane" id="tab-prefs" hidden>
       <div class="acct-prefs">
-        <label class="acct-check"><input type="checkbox" id="acct-notify"> Mail me when an update is out for my devices</label>
+        <label class="acct-check"><input type="checkbox" id="acct-notify"> Mail me when an update is out or a device needs a look</label>
         <label class="acct-inline">Mails in <select id="acct-lang"><option value="en">English</option><option value="th">ไทย</option></select></label>
       </div>
       <p class="muted">No product key yet? <a href="buy.html">Buy one online</a>: it comes by email. Your designs are in <a href="../studio/index.html">Studio</a>, with the same account. A device
@@ -161,6 +161,45 @@
  "rename": "Rename", "remove": "Remove",
  "renameAsk": "A name for this device:",
  "removeAsk": "Remove “%s” from your account? The device signs itself out at its next contact.",
+ "states": {"crash": "Crashed", "loop": "Crash loop", "failed": "Update did not start", "power": "Power dips", "offline": "Offline"},
+ "beta": "Beta",
+ "healthLine": "%b starts · %c crashes (%v since this version) · %p power dips · up %u",
+ "day1": "%s d",
+ "hour1": "%s h",
+ "min1": "%s min",
+ "loopHelp": "It crashes soon after each start: its auto start app stays closed (safe mode) until it runs for 3 minutes.",
+ "failedHelp": "The update to %s did not start on it: the version before came back by itself.",
+ "lastCrash": "Last crash: %s",
+ "updWaiting": "Update to %s asked for: the device installs it when nobody has used its screen for 2 minutes, then restarts.",
+ "updFailed": "Update to %s not installed: %m",
+ "didNotStart": "it did not start, so the version before came back",
+ "updateNow": "Update now",
+ "cancelUpd": "Cancel the update",
+ "updAsk": "Update “%d” to Reload OS %s? It installs when nobody has used its screen for 2 minutes, then restarts (about a minute).",
+ "settings": "Settings",
+ "updAuto": ["Off", "At night (2–5 am)", "Any time"],
+ "setUpdAuto": "Automatic updates",
+ "setBeta": "Beta versions",
+ "setAutostart": "Auto start app",
+ "noAutostart": "None (home screen)",
+ "setKiosk": "Screen Home Lock",
+ "setTimeout": "Screen timeout",
+ "timeouts": ["Never", "30 seconds", "1 minute", "2 minutes", "5 minutes", "10 minutes"],
+ "setBright": "Brightness (%)",
+ "setVolume": "Volume (%)",
+ "setNtp": "Time server",
+ "setWeb": "Web app page",
+ "noPin": "Screen Home Lock needs a PIN: set one on the device first (Settings › About).",
+ "setLocked": "Activate this device for an auto start app and Screen Home Lock.",
+ "setWaiting": "Waiting for the device: it takes the new settings within a few minutes.",
+ "setRefused": "The device did not take the last settings: %s",
+ "save": "Save",
+ "saveAll": "Save to all my devices",
+ "nothing": "Nothing changed.",
+ "saveAllAsk": "Give these changes to all %s devices that take settings from here?",
+ "saveAllSkipped": "%s device(s) left out:",
+ "badBright": "Brightness is 5 to 100.",
+ "badVolume": "Volume is 0 to 100.",
  "errors": {
  "old_firmware": "Update the device to Reload OS 1.5.7 or later first",
   "not_activated": "Activate the device first",
@@ -174,11 +213,17 @@
   "no_license_server": "The activation server does not answer: try again later",
   "Type the email address in English letters": "Type the email address in English letters: the keyboard is on another language",
   "Wrong email or password": "Wrong email or password",
-  "The server does not answer": "The server does not answer"
+  "The server does not answer": "The server does not answer",
+  "old_firmware_manage": "Update the device to Reload OS 1.5.13 or later first",
+  "up_to_date": "The device runs the newest release already",
+  "bad_settings": "A setting has a value the device does not take",
+  "bad_autostart": "That device does not have this app",
+  "no_pin": "Set a Screen Home Lock PIN on the device first",
+  "not_found": "not in your account"
  }
 }
 </script>
-<script src="../assets/account.js?v=3b5ad86f62"></script>
+<script src="../assets/account.js?v=0de33ba43b"></script>
 
 </main>
 <footer class="foot">

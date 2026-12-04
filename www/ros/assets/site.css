@@ -374,6 +374,13 @@ esp-web-install-button[hidden] { display: none; }
 .acct-store-icon { width: 44px; height: 44px; border-radius: 11px; font-size: 1.3rem; }
 .acct-store-icon .store-glyph { font-size: 1.2rem; }
 .acct-store-icon .store-drawn { width: 26px; height: 26px; }
+.acct-health p { margin: 2px 0 0; }
+.acct-set-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px 20px; margin: 8px 0; }
+.acct .acct-set-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0; font-weight: 400; }
+.acct .acct-set-row input:not([type="checkbox"]), .acct .acct-set-row select { width: 150px; margin: 0; padding: 6px 10px; flex: 0 0 auto; }
+.acct .acct-set-row input[type="number"] { width: 90px; }
+.acct-set-form > p { grid-column: 1 / -1; margin: 0; }
+.acct-set .acct-row { margin-top: 4px; }
 .acct-code { margin-bottom: 20px; }
 .acct-code .acct-row input { flex: 1 1 180px; width: auto; margin: 0; max-width: 240px; text-transform: uppercase; font-family: var(--mono); letter-spacing: .08em; }
 .acct-prefs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-bottom: 16px; }

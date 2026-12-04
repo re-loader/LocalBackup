@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>บัญชี · Reload OS</title>
-<meta name="description" content="บัญชี Reload OS ของคุณ: ลงชื่อเข้าใช้ เพิ่มเครื่องด้วยรหัสบนหน้าจอ ดูว่าแต่ละเครื่องใช้เวอร์ชันใด และรับอีเมลเมื่อมีอัปเดต เป็นบัญชีเดียวกับ Reload OS Studio">
+<meta name="description" content="บัญชี Reload OS ของคุณ: ลงชื่อเข้าใช้ เพิ่มเครื่องด้วยรหัสบนหน้าจอ ดูว่าแต่ละเครื่องใช้เวอร์ชันใดและสถานะเป็นอย่างไร สั่งอัปเดตและเปลี่ยนการตั้งค่า และรับอีเมลเมื่อมีอัปเดต เป็นบัญชีเดียวกับ Reload OS Studio">
 <link rel="canonical" href="https://server.re-loader.com/ros/account.html">
 <meta property="og:title" content="บัญชี · Reload OS">
-<meta property="og:description" content="บัญชี Reload OS ของคุณ: ลงชื่อเข้าใช้ เพิ่มเครื่องด้วยรหัสบนหน้าจอ ดูว่าแต่ละเครื่องใช้เวอร์ชันใด และรับอีเมลเมื่อมีอัปเดต เป็นบัญชีเดียวกับ Reload OS Studio">
+<meta property="og:description" content="บัญชี Reload OS ของคุณ: ลงชื่อเข้าใช้ เพิ่มเครื่องด้วยรหัสบนหน้าจอ ดูว่าแต่ละเครื่องใช้เวอร์ชันใดและสถานะเป็นอย่างไร สั่งอัปเดตและเปลี่ยนการตั้งค่า และรับอีเมลเมื่อมีอัปเดต เป็นบัญชีเดียวกับ Reload OS Studio">
 <meta property="og:image" content="https://server.re-loader.com/ros/assets/shots/launcher.png">
 <meta name="theme-color" content="#0A0E17">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<link rel="stylesheet" href="assets/site.css?v=6735a44019">
+<link rel="stylesheet" href="assets/site.css?v=0da1618595">
 <script>try{var t=localStorage.getItem('ros-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -40,8 +40,9 @@
   <div class="wrap">
     <p class="eyebrow">บัญชี</p>
     <h1>บัญชี Reload OS</h1>
-    <p class="lead">บัญชีเดียวสำหรับเครื่องของคุณและ Studio เพิ่มเครื่องด้วยรหัสบนหน้าจอ ดูว่าแต่ละเครื่องใช้เวอร์ชันใด
-      และรับอีเมลเมื่อมีอัปเดต ไม่บังคับ: เครื่องใช้งาน อัปเดต และ activate ได้โดยไม่ต้องมีบัญชี</p>
+    <p class="lead">บัญชีเดียวสำหรับเครื่องของคุณและ Studio เพิ่มเครื่องด้วยรหัสบนหน้าจอ ดูว่าแต่ละเครื่องใช้เวอร์ชันใดและสถานะเป็นอย่างไร
+      สั่งอัปเดตและเปลี่ยนการตั้งค่าได้จากหน้านี้ และรับอีเมลเมื่อมีอัปเดตหรือเมื่อเครื่องควรได้รับการตรวจสอบ ไม่บังคับ: เครื่องใช้งาน อัปเดต
+      และ activate ได้โดยไม่ต้องมีบัญชี</p>
   </div>
 </section>
 
@@ -110,7 +111,7 @@
       </div>
       <div class="tab-pane" id="tab-prefs" hidden>
       <div class="acct-prefs">
-        <label class="acct-check"><input type="checkbox" id="acct-notify"> ส่งอีเมลถึงฉันเมื่อมีอัปเดตสำหรับเครื่องของฉัน</label>
+        <label class="acct-check"><input type="checkbox" id="acct-notify"> ส่งอีเมลถึงฉันเมื่อมีอัปเดต หรือเมื่อเครื่องควรได้รับการตรวจสอบ</label>
         <label class="acct-inline">ภาษาของอีเมล <select id="acct-lang"><option value="th">ไทย</option><option value="en">English</option></select></label>
       </div>
       <p class="muted">ยังไม่มี product key? <a href="buy.html">ซื้อออนไลน์</a> แล้วรับทางอีเมล งานออกแบบของคุณอยู่ใน <a href="studio/index.html">Studio</a> ด้วยบัญชีเดียวกัน
@@ -160,6 +161,45 @@
  "rename": "เปลี่ยนชื่อ", "remove": "ลบ",
  "renameAsk": "ชื่อของเครื่องนี้:",
  "removeAsk": "ลบ “%s” ออกจากบัญชีของคุณหรือไม่? เครื่องจะออกจากบัญชีเองเมื่อติดต่อเซิร์ฟเวอร์ครั้งถัดไป",
+ "states": {"crash": "ค้าง", "loop": "ค้างซ้ำ", "failed": "อัปเดตไม่สำเร็จ", "power": "ไฟตก", "offline": "ออฟไลน์"},
+ "beta": "เบต้า",
+ "healthLine": "เปิดเครื่อง %b ครั้ง · ค้าง %c ครั้ง (%v ครั้งในเวอร์ชันนี้) · ไฟตก %p ครั้ง · เปิดมา %u",
+ "day1": "%s วัน",
+ "hour1": "%s ชม.",
+ "min1": "%s นาที",
+ "loopHelp": "เครื่องค้างทุกครั้งหลังเปิด แอปที่ตั้งให้เปิดเองจึงไม่เปิด (safe mode) จนกว่าเครื่องจะทำงานได้ 3 นาที",
+ "failedHelp": "เปิดเวอร์ชัน %s ไม่ได้ เครื่องจึงกลับไปใช้เวอร์ชันเดิมเอง",
+ "lastCrash": "ค้างครั้งล่าสุด: %s",
+ "updWaiting": "สั่งอัปเดตเป็น %s แล้ว เครื่องจะติดตั้งเมื่อไม่มีใครใช้หน้าจอ 2 นาที แล้วรีสตาร์ต",
+ "updFailed": "อัปเดตเป็น %s ไม่สำเร็จ: %m",
+ "didNotStart": "เปิดเวอร์ชันใหม่ไม่ได้ จึงกลับไปใช้เวอร์ชันเดิม",
+ "updateNow": "อัปเดตเลย",
+ "cancelUpd": "ยกเลิกการอัปเดต",
+ "updAsk": "อัปเดต “%d” เป็น Reload OS %s? เครื่องจะติดตั้งเมื่อไม่มีใครใช้หน้าจอ 2 นาที แล้วรีสตาร์ต (ประมาณ 1 นาที)",
+ "settings": "การตั้งค่า",
+ "updAuto": ["ปิด", "กลางคืน (ตี 2–5)", "ทุกเวลา"],
+ "setUpdAuto": "อัปเดตอัตโนมัติ",
+ "setBeta": "รุ่นเบต้า",
+ "setAutostart": "แอปที่เปิดเอง",
+ "noAutostart": "ไม่มี (หน้าแรก)",
+ "setKiosk": "Screen Home Lock",
+ "setTimeout": "ปิดหน้าจอเมื่อไม่ได้ใช้",
+ "timeouts": ["ไม่ปิด", "30 วินาที", "1 นาที", "2 นาที", "5 นาที", "10 นาที"],
+ "setBright": "ความสว่าง (%)",
+ "setVolume": "เสียง (%)",
+ "setNtp": "เซิร์ฟเวอร์เวลา",
+ "setWeb": "หน้าเว็บของแอป Web",
+ "noPin": "Screen Home Lock ต้องมี PIN: ตั้งที่เครื่องก่อน (Settings › About)",
+ "setLocked": "เปิดใช้งาน (activate) เครื่องนี้ก่อน จึงตั้งแอปที่เปิดเองและ Screen Home Lock ได้",
+ "setWaiting": "รอเครื่องรับการตั้งค่าใหม่ ภายในไม่กี่นาที",
+ "setRefused": "เครื่องไม่รับการตั้งค่าล่าสุด: %s",
+ "save": "บันทึก",
+ "saveAll": "บันทึกให้ทุกเครื่องของฉัน",
+ "nothing": "ไม่มีอะไรเปลี่ยน",
+ "saveAllAsk": "ใช้การเปลี่ยนแปลงนี้กับทั้ง %s เครื่องที่รับการตั้งค่าจากหน้านี้?",
+ "saveAllSkipped": "ข้ามไป %s เครื่อง:",
+ "badBright": "ความสว่างต้องอยู่ระหว่าง 5 ถึง 100",
+ "badVolume": "เสียงต้องอยู่ระหว่าง 0 ถึง 100",
  "errors": {
  "old_firmware": "อัปเดตเครื่องเป็น Reload OS 1.5.7 ขึ้นไปก่อน",
   "not_activated": "Activate เครื่องก่อน",
@@ -188,11 +228,17 @@
   "A name for the device": "กรุณาตั้งชื่อเครื่อง",
   "No such device of yours": "ไม่พบเครื่องนี้ในบัญชีของคุณ",
   "The server does not answer": "เซิร์ฟเวอร์ไม่ตอบ",
+  "old_firmware_manage": "อัปเดตเครื่องเป็น Reload OS 1.5.13 ขึ้นไปก่อน",
+  "up_to_date": "เครื่องใช้เวอร์ชันล่าสุดอยู่แล้ว",
+  "bad_settings": "มีค่าการตั้งค่าที่เครื่องไม่รับ",
+  "bad_autostart": "เครื่องนั้นไม่มีแอปนี้",
+  "no_pin": "ตั้ง PIN ของ Screen Home Lock ที่เครื่องก่อน",
+  "not_found": "ไม่อยู่ในบัญชีของคุณ",
   "Something went wrong on the server": "เกิดข้อผิดพลาดที่เซิร์ฟเวอร์"
  }
 }
 </script>
-<script src="assets/account.js?v=3b5ad86f62"></script>
+<script src="assets/account.js?v=0de33ba43b"></script>
 
 </main>
 <footer class="foot">

@@ -145,17 +145,41 @@
       .replace('%l', d.licensed ? T.licensed : d.activating ? T.activating : d.trial > 0 ? fill(T.trial, d.trial)
         : d.trial === 0 ? T.freeLocked : T.free);
   }
+  /* how a device is (it says so at each check-in, Reload OS 1.5.13 on): a badge for what needs a look, and its numbers */
+  function stateBadge(d) {
+    return d.state && d.state !== 'ok' && T.states[d.state] ? el('span', 'badge warn', T.states[d.state]) : '';
+  }
+  function healthOf(d) {
+    var h = d.health, box = el('div', 'acct-health');
+    if (!h) return box;
+    var up = h.up >= 86400 ? fill(T.day1, Math.floor(h.up / 86400)) : h.up >= 3600 ? fill(T.hour1, Math.floor(h.up / 3600)) : fill(T.min1, Math.floor(h.up / 60));
+    box.append(el('p', 'muted', T.healthLine.replace('%b', h.boots).replace('%c', h.crashes).replace('%v', h.vcrash).replace('%p', h.brownouts)
+      .replace('%u', up)));
+    if (d.state === 'loop') box.append(el('p', 'muted', T.loopHelp));
+    if (d.state === 'failed' && h.failed) box.append(el('p', 'muted', fill(T.failedHelp, h.failed)));
+    if (h.last) box.append(el('p', 'acct-dev-id', fill(T.lastCrash, h.last)));
+    return box;
+  }
+  /* the update asked for here: waiting, or why it failed */
+  function updOf(d) {
+    if (!d.upd) return null;
+    if (d.upd.state === 'waiting') return el('p', 'muted', fill(T.updWaiting, d.upd.ver));
+    return el('p', 'acct-err', fill(T.updFailed, d.upd.ver).replace('%m', d.upd.msg === 'did_not_start' ? T.didNotStart : d.upd.msg || '?'));
+  }
+
   function devices() {
     return api('GET', '/devices').then(function (r) {
       var list = $('acct-devices');
       list.replaceChildren();
       $('acct-empty').hidden = r.devices.length > 0;
+      all = r.devices;
       r.devices.forEach(function (d) {
         var row = el('div', 'acct-dev'), main = el('div', 'acct-dev-main'), acts = el('div', 'acct-dev-acts');
         var head = el('p', 'acct-dev-name');
         head.append(el('strong', '', d.name || boardName(d.board)), ' ',
-          d.update ? el('span', 'badge accent', fill(T.update, d.latest)) : d.latest ? el('span', 'badge ok', T.current) : '');
-        main.append(head, el('p', 'muted', what(d) + ' · ' + fill(T.seen, ago(d.seen))), el('p', 'acct-dev-id', d.device));
+          d.update ? el('span', 'badge accent', fill(T.update, d.latest)) : d.latest ? el('span', 'badge ok', T.current) : '', ' ', stateBadge(d),
+          d.settings && d.settings.upd_beta ? el('span', 'badge teal', T.beta) : '');
+        main.append(head, el('p', 'muted', what(d) + ' · ' + fill(T.seen, ago(d.seen))), el('p', 'acct-dev-id', d.device), healthOf(d));
         // the apps from files it has and their own versions, as it said them at its last check-in
         if (d.apps && d.apps.length) {
           // ... and, where the update server has a newer one of an app for this board, that version
@@ -163,7 +187,9 @@
             return a.name + ' ' + (a.ver || T.noVer) + (a.update ? ' ' + fill(T.appNew, a.latest) : '');
           }).join(' · ')));
         }
-        if (d.update) main.append(el('p', 'muted', T.howto));
+        var u = updOf(d);
+        if (u) main.append(u);
+        else if (d.update && !d.manage) main.append(el('p', 'muted', T.howto));
         var ren = el('button', 'btn small', T.rename), rem = el('button', 'btn small', T.remove);
         ren.type = rem.type = 'button';
         ren.addEventListener('click', function () {
@@ -188,11 +214,139 @@
           acts.prepend(act);
         }
         if (d.activating) main.append(el('p', 'muted', T.keyDone));
+        /* Update now (Android Enterprise's "update now"): the device installs it when nobody uses its screen */
+        if (d.manage && (d.update || (d.upd && d.upd.state === 'waiting'))) {
+          var waiting = d.upd && d.upd.state === 'waiting', up = el('button', 'btn small' + (waiting ? '' : ' primary'), waiting ? T.cancelUpd : T.updateNow);
+          up.type = 'button';
+          up.addEventListener('click', function () {
+            if (!waiting && !confirm(fill(T.updAsk, d.latest).replace('%d', d.name || d.device))) return;
+            up.disabled = true;
+            api('POST', '/devices/' + d.id + '/update', waiting ? { cancel: true } : {}).then(function () { watch(); return devices(); },
+              function (e) { alert(e.message); up.disabled = false; });
+          });
+          acts.prepend(up);
+          if (waiting) watch();
+        }
+        if (d.manage && d.settings) main.append(settingsOf(d));
         if (d.store) main.append(store(d));
         row.append(main, acts);
         list.append(row);
       });
     });
+  }
+
+  /* A device's settings from here (Android's managed configurations; Reload OS 1.5.13 on): what it said it has, changed
+   * here and taken by the device within minutes. Save: this device; Save to all: every device of the account that takes
+   * them (copy one kiosk's setup to the others). Folded while nothing waits. */
+  var all = [], setOpen = {};
+  function settingsOf(d) {
+    /* what it has, with what still waits for it over it: the form shows what the device is going to have */
+    var s = Object.assign({}, d.settings, d.settings_want), box = el('details', 'acct-store acct-set'), form = el('div', 'acct-set-form');
+    box.open = !!(d.settings_want || setOpen[d.device]);
+    box.addEventListener('toggle', function () { setOpen[d.device] = box.open; });
+    box.append(el('summary', '', T.settings));
+    var locked = !d.licensed && d.trial === 0, fields = [];
+    function field(label, input, key, read) {
+      var l = el('label', 'acct-set-row');
+      l.append(el('span', '', label), input);
+      form.append(l);
+      fields.push({ key: key, read: read, first: read() });
+    }
+    function select(options, value) {
+      var e = el('select', '');
+      options.forEach(function (o, i) { var x = el('option', '', o[1]); x.value = String(o[0]); e.append(x); });
+      e.value = String(value);
+      return e;
+    }
+    function check(on, disabled) {
+      var e = el('input', '');
+      e.type = 'checkbox';
+      e.checked = !!on;
+      e.disabled = !!disabled;
+      return e;
+    }
+    function text(v, max, ph) {
+      var e = el('input', '');
+      e.value = v || '';
+      e.maxLength = max;
+      if (ph) e.placeholder = ph;
+      return e;
+    }
+    function num(v, lo, hi) {
+      var e = el('input', '');
+      e.type = 'number';
+      e.min = lo;
+      e.max = hi;
+      e.value = v;
+      return e;
+    }
+    var ua = select(T.updAuto.map(function (t, i) { return [i, t]; }), s.upd_auto || 0);
+    field(T.setUpdAuto, ua, 'upd_auto', function () { return Number(ua.value); });
+    var ub = check(s.upd_beta);
+    field(T.setBeta, ub, 'upd_beta', function () { return ub.checked; });
+    var launch = (s.launch || []).slice();
+    if (s.autostart && launch.indexOf(s.autostart) < 0) launch.unshift(s.autostart);
+    var as = select([['', T.noAutostart]].concat(launch.map(function (a) { return [a, a]; })), s.autostart || '');
+    as.disabled = locked;
+    field(T.setAutostart, as, 'autostart', function () { return as.value; });
+    var kl = check(s.kiosk_lock, locked || (!s.kiosk_has_pin && !s.kiosk_lock));
+    field(T.setKiosk, kl, 'kiosk_lock', function () { return kl.checked; });
+    var tm = select(T.timeouts.map(function (t, i) { return [i, t]; }), s.screen_timeout || 0);
+    field(T.setTimeout, tm, 'screen_timeout', function () { return Number(tm.value); });
+    var br = num(s.brightness, 5, 100), vo = num(s.volume, 0, 100);
+    field(T.setBright, br, 'brightness', function () { return Number(br.value); });
+    field(T.setVolume, vo, 'volume', function () { return Number(vo.value); });
+    var ntp = text(s.ntp_server, 63, 'pool.ntp.org'), web = text(s.web_url, 199, 'https://');
+    field(T.setNtp, ntp, 'ntp_server', function () { return ntp.value.trim(); });
+    field(T.setWeb, web, 'web_url', function () { return web.value.trim(); });
+    box.append(form);
+    if (!s.kiosk_has_pin && !s.kiosk_lock) form.append(el('p', 'muted', T.noPin));
+    if (locked) form.append(el('p', 'muted', T.setLocked));
+    if (d.settings_want) form.append(el('p', 'muted', T.setWaiting));
+    if (d.settings_err) form.append(el('p', 'acct-err', fill(T.setRefused, d.settings_err)));
+    var err = el('p', 'acct-err', ''), btns = el('div', 'acct-row');
+    function changed() {
+      var o = {}, n = 0;
+      fields.forEach(function (f) { var v = f.read(); if (v !== f.first) { o[f.key] = v; n++; } });
+      return n ? o : null;
+    }
+    function bad(o) {
+      if (o.brightness !== undefined && !(o.brightness >= 5 && o.brightness <= 100)) return T.badBright;
+      if (o.volume !== undefined && !(o.volume >= 0 && o.volume <= 100)) return T.badVolume;
+      return '';
+    }
+    var save = el('button', 'btn small primary', T.save), copy = el('button', 'btn small', T.saveAll);
+    save.type = copy.type = 'button';
+    save.addEventListener('click', function () {
+      var o = changed();
+      if (!o) { err.textContent = T.nothing; return; }
+      if (bad(o)) { err.textContent = bad(o); return; }
+      save.disabled = true;
+      setOpen[d.device] = true;
+      api('PUT', '/devices/' + d.id + '/settings', { settings: o }).then(function () { watch(); return devices(); },
+        function (e) { err.textContent = e.message; save.disabled = false; });
+    });
+    /* the same changes for every device that takes them: an auto start app another device has not, or a lock without a
+     * PIN there, leaves that one out - the answer says which */
+    copy.addEventListener('click', function () {
+      var o = changed(), ids = all.filter(function (x) { return x.manage; }).map(function (x) { return x.id; });
+      if (!o) { err.textContent = T.nothing; return; }
+      if (bad(o)) { err.textContent = bad(o); return; }
+      if (!confirm(fill(T.saveAllAsk, ids.length))) return;
+      copy.disabled = true;
+      api('PUT', '/devices/settings', { ids: ids, settings: o }).then(function (r) {
+        if (r.skipped.length) alert(fill(T.saveAllSkipped, r.skipped.length) + '\n' + r.skipped.map(function (x) {
+          var dv = all.filter(function (y) { return y.id === x.id; })[0];
+          return (dv ? dv.name || dv.device : x.id) + ': ' + say(x.error);
+        }).join('\n'));
+        watch();
+        return devices();
+      }, function (e) { err.textContent = e.message; copy.disabled = false; });
+    });
+    btns.append(save);
+    if (all.filter(function (x) { return x.manage; }).length > 1) btns.append(copy);
+    box.append(err, btns);
+    return box;
   }
 
   /* The device's store - the apps its own Settings > Apps > Get apps offers (the public ones and those given to the
