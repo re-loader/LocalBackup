@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arduino IDE · Reload OS</title>
+<meta name="description" content="Make Reload OS apps in the Arduino IDE: pick the device's board, Verify builds the app on Reloader's build service, Upload puts it on the device over USB.">
+<link rel="canonical" href="https://server.re-loader.com/ros/docs/arduino.html">
+<meta property="og:title" content="Arduino IDE · Reload OS">
+<meta property="og:description" content="Make Reload OS apps in the Arduino IDE: pick the device's board, Verify builds the app on Reloader's build service, Upload puts it on the device over USB.">
+<meta property="og:image" content="https://server.re-loader.com/ros/assets/shots/launcher.png">
+<meta name="theme-color" content="#0A0E17">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/site.css?v=0da1618595">
+<script>try{var t=localStorage.getItem('ros-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../en/index.html"><img src="../assets/logo.svg" alt="" width="28" height="28"><span>Reload OS</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Site">
+<a href="../en/features.html">Features</a>
+<a href="../en/boards.html">Boards</a>
+<a href="../en/products.html">Products</a>
+<a href="../en/try.html">Try it</a>
+<a href="../en/install.html">Install</a>
+<a href="../studio/index.html">Studio</a>
+<a href="../docs/index.html" aria-current="page">Developers</a>
+<a href="../en/account.html">Account</a>
+      <button class="theme-btn" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="docs"><aside class="docs-side"><nav aria-label="Developer docs"><p class="toc-title">Developers</p><ul class="docs-nav"><li><a href="index.html">Overview &amp; download</a></li><li><a href="android.html">Coming from Android</a></li><li><a href="studio.html">Studio</a></li><li><a href="arduino.html" aria-current=page>Arduino IDE</a></li><li><a href="guide.html">App kit guide</a></li><li><a href="api.html">API reference</a></li></ul></nav></aside><article class="docs-main"><h1>Arduino IDE</h1>
+<p class="lead">Make Reload OS apps in the Arduino IDE you know. Pick the device's board, and <b>Verify</b> builds the
+  app on Reloader's build service - the same build as Studio's Export › ELF - while <b>Upload</b> puts it on the device
+  over its USB cable. Nothing is compiled on your computer: no ESP-IDF, no Python.</p>
+
+<h2 id="install">Install the boards</h2>
+<ol>
+  <li>Arduino IDE 2 (Windows, macOS or Linux): <b>File › Preferences</b> (macOS: <b>Arduino IDE › Settings</b>), and under
+    <b>Additional boards manager URLs</b> add<br><code>https://os.re-loader.com/arduino/package_reloados_index.json</code></li>
+  <li><b>Tools › Board › Boards Manager</b>, search for <b>Reload OS</b>, and press <b>Install</b>.</li>
+  <li><b>Tools › Board › Reload OS</b> now lists the boards: pick the one the device is (Settings › About on the device
+    says it). An app runs on the board it was built for only.</li>
+</ol>
+<p>arduino-cli takes the same address: <code>arduino-cli core install reloados:reloados --additional-urls
+  https://os.re-loader.com/arduino/package_reloados_index.json</code>, then <code>--fqbn reloados:reloados:jc</code> and so on.</p>
+
+<h2 id="first">Your first app</h2>
+<ol>
+  <li><b>File › Examples › Reload OS › Hello</b> (under the examples for the board you picked), then <b>File › Save As</b>
+    under a name of your own - it becomes the app's name on the device (a-z, 0-9 and _; <code>MyApp</code> is
+    <code>myapp</code>).</li>
+  <li><b>Verify</b>. The first time, the build asks you to sign in with your <a href="../account.html">Reload OS Account</a>:
+    a page opens in your browser; sign in there and say yes to the code the IDE shows. No password is typed into the
+    IDE; the sign-in is kept on the computer for 30 days (the app kit's <code>ros.py</code> shares it). The first build
+    for a board can take a minute or two; later ones take seconds.</li>
+  <li>On the device: <b>Settings › USB › Install apps over USB</b> on. Connect the USB port Reload OS was installed
+    through, and pick it in <b>Tools › Port</b>.</li>
+  <li><b>Upload</b>. A new app: the device restarts with its tile on the home screen. An app it has already: it is
+    replaced and opens again, no restart. A file for another board is refused before it is copied.</li>
+</ol>
+<p><b>File › Examples › Reload OS › Gpio</b> switches two of the board's pins from the screen - on the JC1060P470C
+  header pins 21 (IO33) and 19 (IO32), made for LEDs - and shows the level read back from each pin. It is Studio's GPIO
+  template exported as a sketch: its <code>Gpio.design</code> opens in Studio.</p>
+<p><b>Sketch › Export Compiled Binary</b> leaves the <code>.elf</code> in the sketch's <code>build/</code> folder - to
+  copy into the <code>apps/</code> folder of a device's flash drive or SD card, or for the
+  <a href="../en/install-app.html">Install an app</a> page.</p>
+
+<h2 id="sketch">What a sketch is here</h2>
+<p>A Reload OS sketch is an app, written in <b>C</b> against the <a href="api.html">Reload OS API</a> and LVGL 9.2.2 -
+  the same code as an app of the <a href="guide.html">app kit</a> or Studio's <code>app.c</code>. There is no
+  <code>setup()</code> and <code>loop()</code>: <code>create()</code> builds the screen when the app opens,
+  <code>destroy()</code> cleans up when it closes, and <code>main()</code> hands the app to Reload OS. The device keeps its
+  firmware; an app is a file it loads.</p>
+<table>
+  <tr><th>In the sketch's folder</th><th></th></tr>
+  <tr><td><code>MyApp.ino</code> and more tabs</td><td>The app. The tabs are joined in the IDE's order - the main tab,
+    then the others by name - and compiled as one C file: a function from a later tab is declared before it is used.</td></tr>
+  <tr><td><code>ui.c</code>, <code>ui.h</code>, <code>ui_font_*.c</code></td><td>Screens and fonts made by
+    <a href="studio.html">Studio</a> (Export › Arduino sketch).</td></tr>
+  <tr><td><code>data/*.png</code>, <code>data/*.wav</code></td><td>Pictures and sounds, built into the app
+    (<code>_binary_&lt;name&gt;_start</code>). <code>data/app_tile.png</code> is the home screen tile's picture.</td></tr>
+</table>
+<p>Not taken: <code>.cpp</code> files, other headers, a <code>src/</code> folder, and Arduino libraries - the build service
+  builds the files above and no others, and an app calls only what the device's firmware exports
+  (<a href="guide.html#what-an-app-can-call">What an app can call</a>). The rules that keep a device running are the
+  app kit's: <a href="guide.html#rules-the-ones-that-restart-the-device-when-broken">Rules</a>. The compiler's errors
+  point at the tab and line, as for any sketch.</p>
+
+<h2 id="notes">Good to know</h2>
+<ul>
+  <li>Installing over USB needs a device that is activated or in its trial (Settings › About › License), on Reload OS
+    newer than 1.5.1. A device that does not answer within 20 seconds: switch Install apps over USB on, pick the port
+    Reload OS was installed through, and close the Serial Monitor.</li>
+  <li>The build service builds with the newest Reload OS release: build for a device on that release or newer.</li>
+  <li>The IDE's code completion does not know the Reload OS headers yet: the editor may underline names it does not
+    know. Verify is what counts.</li>
+  <li>From a terminal, the board package's tool signs in and out the same way: <code>ros-arduino login</code>,
+    <code>ros-arduino whoami</code>, <code>ros-arduino logout</code> (it is in the IDE's
+    <code>packages/reloados/tools/ros-arduino/</code> folder).</li>
+</ul>
+</article></div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><a class="brand small" href="../en/index.html"><img src="../assets/logo.svg" alt="" width="20" height="20"><span>Reload OS</span></a>
+      <p class="muted">Reload OS 1.5.13 · © 2026 Reloader Co.,Ltd. · <a href="mailto:adisak@re-loader.com">adisak@re-loader.com</a>
+        ·&nbsp;<a href="https://www.facebook.com/reloados" aria-label="Reload OS on Facebook">Facebook</a></p></div>
+    <div class="foot-links"><a href="../en/features.html">Features</a>
+<a href="../en/boards.html">Boards</a>
+<a href="../en/products.html">Products</a>
+<a href="../en/try.html">Try it</a>
+<a href="../en/install.html">Install</a>
+<a href="../studio/index.html">Studio</a>
+<a href="../docs/index.html">Developers</a>
+<a href="../en/account.html">Account</a></div>
+  </div>
+</footer>
+<script src="../assets/site.js?v=23e3142f98"></script>
+</body>
+</html>

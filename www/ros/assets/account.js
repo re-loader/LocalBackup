@@ -48,6 +48,7 @@
   var codeText = function (c) { return c.slice(0, 4) + '-' + c.slice(4); };
   function keepCode(c) {
     pending = c || null;
+    if (!c) forSignin = false;
     try {
       if (c) localStorage.setItem(CODE_KEY, JSON.stringify({ code: c, at: Date.now() }));
       else localStorage.removeItem(CODE_KEY);
@@ -58,6 +59,8 @@
   }
   var q = new URLSearchParams(location.search), fromMail = { verify: q.get('verify'), reset: q.get('reset') };
   var first = codeOf(q.get('code'));
+  /* a computer's sign-in (the app kit's tool in the Arduino IDE: server/studio, /computer/start) rather than a device */
+  var forSignin = !!first && q.get('for') === 'signin';
   if (!first) {
     try {
       var kept = JSON.parse(localStorage.getItem(CODE_KEY));
@@ -431,18 +434,25 @@
     }, 15000);
   }
 
-  /* the device a code belongs to: asked for a yes */
+  /* the device a code belongs to - or the computer asking to sign in with it (kind "signin"): asked for a yes */
+  var linkKind = 'device', deviceTexts = { title: $('acct-link-title').textContent, yes: $('acct-link-yes').textContent };
   function ask(code) {
     $('acct-code-err').textContent = '';
     $('acct-done').hidden = true;
     return api('GET', '/link?code=' + encodeURIComponent(code)).then(function (l) {
       keepCode(code);
-      $('acct-link-what').replaceChildren(el('strong', '', codeText(code)), ' · ', what(l), el('br'),
+      var signin = l.kind === 'signin';
+      linkKind = signin ? 'signin' : 'device';
+      $('acct-link-title').textContent = signin ? T.signin.title : deviceTexts.title;
+      $('acct-link-yes').textContent = signin ? T.signin.yes : deviceTexts.yes;
+      $('acct-link-name-row').hidden = signin;
+      if (signin) $('acct-link-what').replaceChildren(el('strong', '', codeText(code)), ' · ', T.signin.what.replace('%c', l.client));
+      else $('acct-link-what').replaceChildren(el('strong', '', codeText(code)), ' · ', what(l), el('br'),
         el('span', 'acct-dev-id', fill(T.id, l.device)), l.mine ? el('br') : '', l.mine ? el('span', 'muted', fill(T.mine, l.name)) : '');
-      $('acct-link-name').value = l.name || '';
+      $('acct-link-name').value = signin ? '' : l.name || '';
       $('acct-link-err').textContent = '';
       $('acct-link').hidden = false;
-      $('acct-link-name').focus();
+      (signin ? $('acct-link-yes') : $('acct-link-name')).focus();
     }, function (e) {
       keepCode(null);
       $('acct-link').hidden = true;
@@ -452,12 +462,13 @@
   $('acct-link-yes').addEventListener('click', function () {
     var btn = $('acct-link-yes');
     btn.disabled = true;
-    api('POST', '/link', { code: pending, name: $('acct-link-name').value.trim() }).then(function (r) {
+    api('POST', '/link', linkKind === 'signin' ? { code: pending } : { code: pending, name: $('acct-link-name').value.trim() }).then(function (r) {
       keepCode(null);
       $('acct-link').hidden = true;
       $('acct-code').value = '';
-      $('acct-done').textContent = fill(T.added, r.name);
+      $('acct-done').textContent = r.kind === 'signin' ? T.signin.done.replace('%c', r.client) : fill(T.added, r.name);
       $('acct-done').hidden = false;
+      if (r.kind === 'signin') return;
       [2500, 6000, 12000].forEach(function (ms) { setTimeout(function () { if (account) devices().catch(function () {}); }, ms); });
     }, function (e) { $('acct-link-err').textContent = e.message; }).then(function () { btn.disabled = false; });
   });
@@ -488,7 +499,7 @@
       $('acct-done').hidden = true;           /* what the last person here was told */
       $('acct-sign').hidden = false;
       $('acct-code-note').hidden = !pending;
-      if (pending) $('acct-code-note').textContent = fill(T.codeNote, codeText(pending));
+      if (pending) $('acct-code-note').textContent = fill(forSignin ? T.signin.note : T.codeNote, codeText(pending));
       form(mode === 'reset' && resetToken ? 'reset' : 'in');
       return;
     }

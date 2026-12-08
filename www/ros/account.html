@@ -75,9 +75,9 @@
       </div>
 
       <div class="card acct-add" id="acct-link" hidden>
-        <h3>เพิ่มเครื่องนี้หรือไม่?</h3>
+        <h3 id="acct-link-title">เพิ่มเครื่องนี้หรือไม่?</h3>
         <p id="acct-link-what"></p>
-        <label>ชื่อเครื่องในบัญชีของคุณ <input id="acct-link-name" maxlength="60" placeholder="เคาน์เตอร์หน้า"></label>
+        <label id="acct-link-name-row">ชื่อเครื่องในบัญชีของคุณ <input id="acct-link-name" maxlength="60" placeholder="เคาน์เตอร์หน้า"></label>
         <p class="acct-err" id="acct-link-err" role="alert"></p>
         <div class="acct-row">
           <button type="button" class="btn primary" id="acct-link-yes">เพิ่มเครื่อง</button>
@@ -144,7 +144,7 @@
  "what": "%b · %p · Reload OS %v · %l",
  "id": "เครื่อง %s",
  "mine": "เครื่องนี้อยู่ในบัญชีของคุณแล้วในชื่อ “%s” การเพิ่มอีกครั้งคือการให้เครื่องลงชื่อเข้าใช้ใหม่",
- "added": "เพิ่ม “%s” แล้ว เครื่องจะดำเนินการต่อเองภายในไม่กี่วินาที",
+ "signin": { "title": "ลงชื่อเข้าใช้บนคอมพิวเตอร์นี้?", "what": "%c ขอลงชื่อเข้าใช้ในชื่อของคุณ เพื่อ build แอปด้วยบัญชีของคุณ กดตกลงเฉพาะเมื่อคุณเป็นคนเริ่มเอง และในนั้นแสดงรหัสนี้", "yes": "ลงชื่อเข้าใช้", "done": "%c ลงชื่อเข้าใช้แล้ว กลับไปที่โปรแกรมนั้นได้เลย มันจะทำงานต่อเอง", "note": "รหัสลงชื่อเข้าใช้ %s: ลงชื่อเข้าใช้ที่นี่ แล้วกดตกลง" }, "added": "เพิ่ม “%s” แล้ว เครื่องจะดำเนินการต่อเองภายในไม่กี่วินาที",
  "licensed": "activate แล้ว", "free": "ยังไม่ activate",
  "trial": "ทดลองใช้ เหลือ %s วัน", "apps": "แอป:", "noVer": "ไม่ทราบรุ่น", "appNew": "(มีรุ่น %s แล้ว)", "freeLocked": "รุ่นฟรี", "activating": "กำลัง activate",
  "store": "แอปสำหรับเครื่องนี้", "install": "ติดตั้ง", "updateApp": "อัปเดต", "installedAs": "ติดตั้งแล้ว %s", "size": "%s MB",
@@ -238,13 +238,13 @@
  }
 }
 </script>
-<script src="assets/account.js?v=0de33ba43b"></script>
+<script src="assets/account.js?v=f01c7ae1b3"></script>
 
 </main>
 <footer class="foot">
   <div class="wrap foot-in">
     <div><a class="brand small" href="index.html"><img src="assets/logo.svg" alt="" width="20" height="20"><span>Reload OS</span></a>
-      <p class="muted">Reload OS 1.5.12 · © 2026 Reloader Co.,Ltd. · <a href="mailto:adisak@re-loader.com">adisak@re-loader.com</a>
+      <p class="muted">Reload OS 1.5.13 · © 2026 Reloader Co.,Ltd. · <a href="mailto:adisak@re-loader.com">adisak@re-loader.com</a>
         ·&nbsp;<a href="https://www.facebook.com/reloados" aria-label="Reload OS on Facebook">Facebook</a></p></div>
     <div class="foot-links"><a href="features.html">ฟีเจอร์</a>
 <a href="boards.html">บอร์ด</a>

@@ -35,7 +35,7 @@
   </div>
 </header>
 <main id="main">
-<div class="docs"><aside class="docs-side"><nav aria-label="Developer docs"><p class="toc-title">Developers</p><ul class="docs-nav"><li><a href="index.html">Overview &amp; download</a></li><li><a href="android.html">Coming from Android</a></li><li><a href="studio.html" aria-current=page>Studio</a></li><li><a href="guide.html">App kit guide</a></li><li><a href="api.html">API reference</a></li></ul></nav></aside><article class="docs-main"><h1>Reload OS Studio</h1>
+<div class="docs"><aside class="docs-side"><nav aria-label="Developer docs"><p class="toc-title">Developers</p><ul class="docs-nav"><li><a href="index.html">Overview &amp; download</a></li><li><a href="android.html">Coming from Android</a></li><li><a href="studio.html" aria-current=page>Studio</a></li><li><a href="arduino.html">Arduino IDE</a></li><li><a href="guide.html">App kit guide</a></li><li><a href="api.html">API reference</a></li></ul></nav></aside><article class="docs-main"><h1>Reload OS Studio</h1>
 <p class="lead">A screen designer in the browser, in the manner of Android Studio's layout editor. The screen in the middle
   is the real interface: the same LVGL, shell, fonts and theme as on a device, compiled to WebAssembly. What you draw
   exports as C for the app kit. Know Android? <a href="android.html">Coming from Android</a> says what each thing is
@@ -43,6 +43,8 @@
 <p><a class="btn primary" href="../studio/index.html">Open Studio</a></p>
 
 <h2 id="use">How it works</h2>
+<p><b>New</b> starts from a template: Starter, Dashboard, Form, <b>GPIO</b> - two of the board's pins switched from the
+  screen, its <code>app.c</code> written (the pins, read back and shown) - or Empty.</p>
 <ol class="steps">
   <li><p><b>Pick a board</b> in the toolbar, and turn the screen or switch to the light theme. The status bar is the real one.</p></li>
   <li><p><b>Drag widgets</b> from the Palette onto the screen or click to add one. A Column or a Row lays out what is in
@@ -151,6 +153,9 @@ cd appkit
   <tr><td><code>myapp.design</code></td><td>The design. Open it in Studio to change the screens, then copy the new
     <code>ui.c</code> and <code>ui.h</code> over the old ones.</td></tr>
 </table>
+<p><b>Export › Arduino sketch</b> gives the same files as a sketch for the Arduino IDE - <code>myapp.ino</code> is
+  <code>app.c</code>, the pictures and sounds are in <code>data/</code> - which builds and uploads with the IDE's
+  Reload OS boards: <a href="arduino.html">Arduino IDE</a>.</p>
 
 <h2 id="notes">Good to know</h2>
 <ul>
@@ -185,7 +190,7 @@ cd appkit
 <footer class="foot">
   <div class="wrap foot-in">
     <div><a class="brand small" href="../en/index.html"><img src="../assets/logo.svg" alt="" width="20" height="20"><span>Reload OS</span></a>
-      <p class="muted">Reload OS 1.5.12 · © 2026 Reloader Co.,Ltd. · <a href="mailto:adisak@re-loader.com">adisak@re-loader.com</a>
+      <p class="muted">Reload OS 1.5.13 · © 2026 Reloader Co.,Ltd. · <a href="mailto:adisak@re-loader.com">adisak@re-loader.com</a>
         ·&nbsp;<a href="https://www.facebook.com/reloados" aria-label="Reload OS on Facebook">Facebook</a></p></div>
     <div class="foot-links"><a href="../en/features.html">Features</a>
 <a href="../en/boards.html">Boards</a>
