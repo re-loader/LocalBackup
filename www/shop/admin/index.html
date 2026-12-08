@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ตั้งราคา · ร้าน Re-loader</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F25C1F">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/shop.css?v=8271575f4c">
+<script src="../assets/admin.js?v=00a7185a30" defer></script>
+</head>
+<body class="admin-body">
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="28" height="28">Re-loader<span class="brand-tag">Admin</span></a>
+    <nav class="nav admin-nav"><a href="../" target="_blank" rel="noopener">ดูหน้าร้าน</a></nav>
+    <button type="button" class="btn sm ghost" id="logout" hidden>ออกจากระบบ</button>
+  </div>
+</header>
+<main class="wrap admin">
+  <div class="notice" id="notice" role="status" hidden></div>
+
+  <section class="admin-card login" id="login" hidden>
+    <h1>ตั้งราคาร้าน</h1>
+    <p class="muted">เข้าสู่ระบบเพื่อตั้งราคา สต็อก และเปิดหรือปิดการแสดงราคาบนหน้าร้าน</p>
+    <form id="login-form">
+      <label class="field"><span>รหัสผ่าน</span><input type="password" name="password" autocomplete="current-password" required></label>
+      <p class="form-error" id="login-error" role="alert" hidden></p>
+      <button class="btn primary" type="submit">เข้าสู่ระบบ</button>
+    </form>
+  </section>
+
+  <section id="editor" hidden>
+    <div class="admin-head">
+      <div><h1>ราคาและสต็อก</h1><p class="muted" id="updated">ยังไม่เคยบันทึก</p></div>
+    </div>
+    <div class="admin-card switch-card">
+      <label class="switch"><input type="checkbox" id="show-prices"><span class="track"><span class="knob"></span></span>
+        <span><strong>แสดงราคาบนหน้าร้าน</strong>
+        <span class="muted" id="show-help">ปิดอยู่: ทุกรุ่นแสดง "สอบถามราคา" (สต็อกยังแสดงตามที่ตั้ง)</span></span></label>
+    </div>
+    <div class="admin-card">
+      <h2>ราคา (บาท)</h2>
+      <p class="muted">ใส่ตัวเลขเต็มบาท เว้นว่าง = แสดง "สอบถามราคา" ของแบบนั้น · สต็อก "ไม่แสดง" = ไม่มีป้ายสต็อก</p>
+      <div class="table-wrap">
+        <table class="price-table">
+          <thead><tr><th scope="col">รุ่น</th><th scope="col">บอร์ดเปล่า</th><th scope="col">ลง Reload OS</th><th scope="col">เปิดใช้งาน</th><th scope="col">สต็อก</th></tr></thead>
+          <tbody>
+        <tr data-board="jc1060p470c">
+          <th scope="row"><span class="a-model">JC1060P470C</span><span class="a-sub">ESP32-P4 · 7″ · 1024 × 600</span></th>
+          <td><input name="bare" inputmode="numeric" autocomplete="off" placeholder="สอบถาม" aria-label="JC1060P470C บอร์ดเปล่า"></td>
+          <td><input name="installed" inputmode="numeric" autocomplete="off" placeholder="สอบถาม" aria-label="JC1060P470C ลง Reload OS"></td>
+          <td><input name="activated" inputmode="numeric" autocomplete="off" placeholder="สอบถาม" aria-label="JC1060P470C เปิดใช้งาน"></td>
+          <td><select name="stock" aria-label="JC1060P470C สต็อก"><option value="">ไม่แสดง</option><option value="in">มีของพร้อมส่ง</option><option value="order">สั่งจองได้</option><option value="out">สินค้าหมด</option></select></td>
+        </tr>
+        <tr data-board="jc4880p443">
+          <th scope="row"><span class="a-model">JC4880P443</span><span class="a-sub">ESP32-P4 · 4.3″ · 480 × 800</span></th>
+          <td><input name="bare" inputmode="numeric" autocomplete="off" placeholder="สอบถาม" aria-label="JC4880P443 บอร์ดเปล่า"></td>
+          <td><input name="installed" inputmode="numeric" autocomplete="off" placeholder="สอบถาม" aria-label="JC4880P443 ลง Reload OS"></td>
+          <td><input name="activated" inputmode="numeric" autocomplete="off" placeholder="สอบถาม" aria-label="JC4880P443 เปิดใช้งาน"></td>
+          <td><select name="stock" aria-label="JC4880P443 สต็อก"><option value="">ไม่แสดง</option><option value="in">มีของพร้อมส่ง</option><option value="order">สั่งจองได้</option><option value="out">สินค้าหมด</option></select></td>
+        </tr>
+        <tr data-board="jc8012p4a1">
+          <th scope="row"><span class="a-model">JC8012P4A1</span><span class="a-sub">ESP32-P4 · 10.1″ · 800 × 1280</span></th>
+          <td><input name="bare" inputmode="numeric" autocomplete="off" placeholder="สอบถาม" aria-label="JC8012P4A1 บอร์ดเปล่า"></td>
+          <td><input name="installed" inputmode="numeric" autocomplete="off" placeholder="สอบถาม" aria-label="JC8012P4A1 ลง Reload OS"></td>
+          <td><input name="activated" inputmode="numeric" autocomplete="off" placeholder="สอบถาม" aria-label="JC8012P4A1 เปิดใช้งาน"></td>
+          <td><select name="stock" aria-label="JC8012P4A1 สต็อก"><option value="">ไม่แสดง</option><option value="in">มีของพร้อมส่ง</option><option value="order">สั่งจองได้</option><option value="out">สินค้าหมด</option></select></td>
+        </tr>
+        <tr data-board="jc1060f570c">
+          <th scope="row"><span class="a-model">JC1060F570C</span><span class="a-sub">ESP32-S31 · 7″ · 1024 × 600</span></th>
+          <td><input name="bare" inputmode="numeric" autocomplete="off" placeholder="สอบถาม" aria-label="JC1060F570C บอร์ดเปล่า"></td>
+          <td><input name="installed" inputmode="numeric" autocomplete="off" placeholder="สอบถาม" aria-label="JC1060F570C ลง Reload OS"></td>
+          <td><input name="activated" inputmode="numeric" autocomplete="off" placeholder="สอบถาม" aria-label="JC1060F570C เปิดใช้งาน"></td>
+          <td><select name="stock" aria-label="JC1060F570C สต็อก"><option value="">ไม่แสดง</option><option value="in">มีของพร้อมส่ง</option><option value="order">สั่งจองได้</option><option value="out">สินค้าหมด</option></select></td>
+        </tr>
+        <tr data-board="jc8048f">
+          <th scope="row"><span class="a-model">JC8048F543C / JC8048F550C</span><span class="a-sub">ESP32-S31 · 4.3 / 5″ · 800 × 480</span></th>
+          <td><input name="bare" inputmode="numeric" autocomplete="off" placeholder="สอบถาม" aria-label="JC8048F543C / JC8048F550C บอร์ดเปล่า"></td>
+          <td><input name="installed" inputmode="numeric" autocomplete="off" placeholder="สอบถาม" aria-label="JC8048F543C / JC8048F550C ลง Reload OS"></td>
+          <td><input name="activated" inputmode="numeric" autocomplete="off" placeholder="สอบถาม" aria-label="JC8048F543C / JC8048F550C เปิดใช้งาน"></td>
+          <td><select name="stock" aria-label="JC8048F543C / JC8048F550C สต็อก"><option value="">ไม่แสดง</option><option value="in">มีของพร้อมส่ง</option><option value="order">สั่งจองได้</option><option value="out">สินค้าหมด</option></select></td>
+        </tr>
+        <tr data-board="jc3248w535">
+          <th scope="row"><span class="a-model">JC3248W535</span><span class="a-sub">ESP32-S3 · 3.5″ · 320 × 480</span></th>
+          <td><input name="bare" inputmode="numeric" autocomplete="off" placeholder="สอบถาม" aria-label="JC3248W535 บอร์ดเปล่า"></td>
+          <td><input name="installed" inputmode="numeric" autocomplete="off" placeholder="สอบถาม" aria-label="JC3248W535 ลง Reload OS"></td>
+          <td><input name="activated" inputmode="numeric" autocomplete="off" placeholder="สอบถาม" aria-label="JC3248W535 เปิดใช้งาน"></td>
+          <td><select name="stock" aria-label="JC3248W535 สต็อก"><option value="">ไม่แสดง</option><option value="in">มีของพร้อมส่ง</option><option value="order">สั่งจองได้</option><option value="out">สินค้าหมด</option></select></td>
+        </tr>
+        <tr data-board="jc4848s040">
+          <th scope="row"><span class="a-model">JC4848S040</span><span class="a-sub">ESP32-S3 · 4″ · 480 × 480</span></th>
+          <td><input name="bare" inputmode="numeric" autocomplete="off" placeholder="สอบถาม" aria-label="JC4848S040 บอร์ดเปล่า"></td>
+          <td><input name="installed" inputmode="numeric" autocomplete="off" placeholder="สอบถาม" aria-label="JC4848S040 ลง Reload OS"></td>
+          <td><input name="activated" inputmode="numeric" autocomplete="off" placeholder="สอบถาม" aria-label="JC4848S040 เปิดใช้งาน"></td>
+          <td><select name="stock" aria-label="JC4848S040 สต็อก"><option value="">ไม่แสดง</option><option value="in">มีของพร้อมส่ง</option><option value="order">สั่งจองได้</option><option value="out">สินค้าหมด</option></select></td>
+        </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="admin-card">
+      <h2>หมายเหตุราคา</h2>
+      <p class="muted">แสดงเหนือรายการบอร์ดเมื่อเปิดแสดงราคา เช่น "ราคารวม VAT แล้ว ค่าส่งคิดตามจริง"</p>
+      <div class="row2 notes">
+        <label class="field"><span>ภาษาไทย</span><input name="note-th" maxlength="200" autocomplete="off"></label>
+        <label class="field"><span>English</span><input name="note-en" maxlength="200" autocomplete="off"></label>
+      </div>
+    </div>
+    <div class="savebar">
+      <span class="muted" id="save-status" role="status"></span>
+      <button class="btn primary" type="button" id="save">บันทึก</button>
+    </div>
+  </section>
+</main>
+<script type="application/json" id="boards">[{"id": "jc1060p470c", "model": "JC1060P470C", "size": "7", "resolution": "1024 × 600", "chip": "ESP32-P4"}, {"id": "jc4880p443", "model": "JC4880P443", "size": "4.3", "resolution": "480 × 800", "chip": "ESP32-P4"}, {"id": "jc8012p4a1", "model": "JC8012P4A1", "size": "10.1", "resolution": "800 × 1280", "chip": "ESP32-P4"}, {"id": "jc1060f570c", "model": "JC1060F570C", "size": "7", "resolution": "1024 × 600", "chip": "ESP32-S31"}, {"id": "jc8048f", "model": "JC8048F543C / JC8048F550C", "size": "4.3 / 5", "resolution": "800 × 480", "chip": "ESP32-S31"}, {"id": "jc3248w535", "model": "JC3248W535", "size": "3.5", "resolution": "320 × 480", "chip": "ESP32-S3"}, {"id": "jc4848s040", "model": "JC4848S040", "size": "4", "resolution": "480 × 480", "chip": "ESP32-S3"}]</script>
+</body>
+</html>

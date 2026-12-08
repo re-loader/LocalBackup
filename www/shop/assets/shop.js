@@ -87,3 +87,54 @@
     setTimeout(function () { model.focus({ preventScroll: true }); }, 450);
   });
 })();
+
+/* Prices and stock from the admin page (the price service at <meta name="shop-api">). Until it answers, or if it
+ * does not, every board says "ask for a price": the page is complete without it. */
+(function () {
+  'use strict';
+  var meta = document.querySelector('meta[name="shop-api"]');
+  var textsEl = document.getElementById('msg');
+  if (!meta || !textsEl || !window.fetch) return;
+  var T = JSON.parse(textsEl.textContent);
+  var lang = document.documentElement.lang === 'th' ? 'th' : 'en';
+  var OPTS = ['bare', 'installed', 'activated'];
+  var ctl = window.AbortController ? new AbortController() : null;
+  var timer = ctl && setTimeout(function () { ctl.abort(); }, 8000);
+
+  function baht(n) { return '฿' + Number(n).toLocaleString('en-US'); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  fetch(meta.content + 'prices', { cache: 'no-store', credentials: 'omit', signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (timer) clearTimeout(timer);
+      if (!d || typeof d !== 'object' || !d.boards) return;
+      document.querySelectorAll('.price[data-board]').forEach(function (box) {
+        var b = d.boards[box.getAttribute('data-board')] || {};
+        var priced = d.show_prices ? OPTS.filter(function (o) { return typeof b[o] === 'number'; }) : [];
+        if (priced.length) {
+          var list = el('span', 'price-list');
+          priced.forEach(function (o) {
+            var item = el('span', 'price-item');
+            item.appendChild(el('em', '', T['price_' + o]));
+            item.appendChild(el('b', '', baht(b[o])));
+            list.appendChild(item);
+          });
+          var ask = box.querySelector('.price-ask');
+          if (ask) ask.replaceWith(list);
+          var label = box.closest('.card-foot') && box.closest('.card-foot').querySelector('.ask-label');
+          if (label) label.textContent = T.order_this;
+        }
+        if (b.stock && T['stock_' + b.stock]) box.appendChild(el('span', 'stock st-' + b.stock, T['stock_' + b.stock]));
+      });
+      var note = document.getElementById('price-note');
+      var text = d.show_prices && d.note && d.note[lang];
+      if (note && text) { note.textContent = text; note.hidden = false; }
+    })
+    .catch(function () { /* the service is away: "ask for a price" stays */ });
+})();
