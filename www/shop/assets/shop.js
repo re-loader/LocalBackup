@@ -89,7 +89,12 @@
 })();
 
 /* Prices and stock from the admin page (the price service at <meta name="shop-api">). Until it answers, or if it
- * does not, every board says "ask for a price": the page is complete without it. */
+ * does not, every board says "ask for a price": the page is complete without it.
+ * - The last answer is kept in this browser (localStorage, a day at most) and shown at once on the next visit, so the
+ *   prices are there before the service answers; the service's answer then replaces it. If the service does not
+ *   answer, a kept answer stays up to that day.
+ * - A failed ask (no answer in 8 s, or a server error) is tried once more after 3 s.
+ * - Each answer is drawn from the page as built, so drawing twice gives the same page. */
 (function () {
   'use strict';
   var meta = document.querySelector('meta[name="shop-api"]');
@@ -98,8 +103,14 @@
   var T = JSON.parse(textsEl.textContent);
   var lang = document.documentElement.lang === 'th' ? 'th' : 'en';
   var OPTS = ['bare', 'installed', 'activated'];
-  var ctl = window.AbortController ? new AbortController() : null;
-  var timer = ctl && setTimeout(function () { ctl.abort(); }, 8000);
+  var KEY = 'reloader-shop-prices', DAY = 864e5;
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.price[data-board]'));
+  var built = boxes.map(function (box) {
+    var label = box.closest('.card-foot') && box.closest('.card-foot').querySelector('.ask-label');
+    return { box: box, html: box.innerHTML, label: label, labelText: label && label.textContent };
+  });
+  var note = document.getElementById('price-note');
+  var shown = '';
 
   function baht(n) { return '฿' + Number(n).toLocaleString('en-US'); }
   function el(tag, cls, text) {
@@ -109,32 +120,58 @@
     return e;
   }
 
-  fetch(meta.content + 'prices', { cache: 'no-store', credentials: 'omit', signal: ctl ? ctl.signal : undefined })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (d) {
-      if (timer) clearTimeout(timer);
-      if (!d || typeof d !== 'object' || !d.boards) return;
-      document.querySelectorAll('.price[data-board]').forEach(function (box) {
-        var b = d.boards[box.getAttribute('data-board')] || {};
-        var priced = d.show_prices ? OPTS.filter(function (o) { return typeof b[o] === 'number'; }) : [];
-        if (priced.length) {
-          var list = el('span', 'price-list');
-          priced.forEach(function (o) {
-            var item = el('span', 'price-item');
-            item.appendChild(el('em', '', T['price_' + o]));
-            item.appendChild(el('b', '', baht(b[o])));
-            list.appendChild(item);
-          });
-          var ask = box.querySelector('.price-ask');
-          if (ask) ask.replaceWith(list);
-          var label = box.closest('.card-foot') && box.closest('.card-foot').querySelector('.ask-label');
-          if (label) label.textContent = T.order_this;
-        }
-        if (b.stock && T['stock_' + b.stock]) box.appendChild(el('span', 'stock st-' + b.stock, T['stock_' + b.stock]));
-      });
-      var note = document.getElementById('price-note');
+  function draw(d) {
+    var key = JSON.stringify(d);
+    if (key === shown) return;
+    shown = key;
+    built.forEach(function (x) {
+      x.box.innerHTML = x.html;
+      if (x.label) x.label.textContent = x.labelText;
+      var b = (d.boards && d.boards[x.box.getAttribute('data-board')]) || {};
+      var priced = d.show_prices ? OPTS.filter(function (o) { return typeof b[o] === 'number'; }) : [];
+      if (priced.length) {
+        var list = x.box.querySelector('.price-list');
+        list.textContent = '';
+        priced.forEach(function (o) {
+          var item = el('span', 'price-item');
+          item.appendChild(el('em', '', T['price_' + o]));
+          item.appendChild(el('b', '', baht(b[o])));
+          list.appendChild(item);
+        });
+        if (x.label) x.label.textContent = T.order_this;
+      }
+      if (b.stock && T['stock_' + b.stock]) x.box.querySelector('.price-head').appendChild(el('span', 'stock st-' + b.stock, T['stock_' + b.stock]));
+    });
+    if (note) {
       var text = d.show_prices && d.note && d.note[lang];
-      if (note && text) { note.textContent = text; note.hidden = false; }
-    })
-    .catch(function () { /* the service is away: "ask for a price" stays */ });
+      note.textContent = text || '';
+      note.hidden = !text;
+    }
+  }
+
+  function usable(d) { return d && typeof d === 'object' && d.boards && typeof d.boards === 'object'; }
+
+  try {
+    var kept = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (kept && usable(kept.d) && Date.now() - kept.t < DAY) draw(kept.d);
+  } catch (e) { /* no storage (private mode, blocked): wait for the service */ }
+
+  function ask(tries) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = ctl && setTimeout(function () { ctl.abort(); }, 8000);
+    function again() { if (tries > 0) setTimeout(function () { ask(tries - 1); }, 3000); }
+    fetch(meta.content + 'prices', { cache: 'no-store', credentials: 'omit', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) {
+        if (timer) clearTimeout(timer);
+        if (r.ok) return r.json();
+        if (r.status >= 500) again();
+        return null;
+      })
+      .then(function (d) {
+        if (!usable(d)) return;
+        draw(d);
+        try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), d: d })); } catch (e) { /* not kept */ }
+      }, function () { if (timer) clearTimeout(timer); again(); });
+  }
+  ask(1);
 })();
