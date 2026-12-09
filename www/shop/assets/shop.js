@@ -113,6 +113,11 @@
   var shown = '';
 
   function baht(n) { return '฿' + Number(n).toLocaleString('en-US'); }
+  function day(ymd) {                   // "20 ธ.ค." / "20 Dec"
+    var p = String(ymd).split('-');
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return isNaN(d) ? ymd : d.toLocaleDateString(lang === 'th' ? 'th-TH' : 'en-GB', { day: 'numeric', month: 'short' });
+  }
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -140,7 +145,11 @@
         });
         if (x.label) x.label.textContent = T.order_this;
       }
-      if (b.stock && T['stock_' + b.stock]) x.box.querySelector('.price-head').appendChild(el('span', 'stock st-' + b.stock, T['stock_' + b.stock]));
+      if (b.stock && T['stock_' + b.stock]) {
+        var label = T['stock_' + b.stock].replace('{n}', b.left);
+        if (b.restock && T.restock) label += ' · ' + T.restock.replace('{d}', day(b.restock));
+        x.box.querySelector('.price-head').appendChild(el('span', 'stock st-' + b.stock, label));
+      }
     });
     if (note) {
       var text = d.show_prices && d.note && d.note[lang];

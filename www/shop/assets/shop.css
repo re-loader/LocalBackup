@@ -261,6 +261,7 @@ html[lang="th"] .hero h1 { letter-spacing: 0; line-height: 1.32; }
 .stock { font-size: .72rem; font-weight: 650; line-height: 1.4; border-radius: 999px; padding: 1px 9px;
   color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); }
 .stock.st-in { --c: var(--ok); }
+.stock.st-few { --c: var(--warn); }
 .stock.st-order { --c: var(--teal); }
 .stock.st-out { --c: var(--muted); }
 /* phones: the button under the price, full width, with or without prices (three prices beside it would not fit) */
@@ -394,6 +395,35 @@ input.bad { border-color: #D93250; box-shadow: 0 0 0 3px color-mix(in srgb, #D93
 .savebar .btn { min-width: 140px; }
 .admin-nav { display: flex !important; }
 @media (max-width: 640px) { .notes { grid-template-columns: 1fr; } .admin-card { padding: 18px; } }
+/* admin: stock */
+.low-box strong { display: block; }
+.low-box ul { margin: 6px 0 0; padding-left: 20px; }
+.stock-table { min-width: 860px; }
+.stock-table select { width: 140px; }
+.stock-table input[name="low"] { width: 70px; }
+.stock-table input[type="date"] { width: 150px; text-align: left; }
+.qty-ctl { display: inline-flex; align-items: center; gap: 4px; }
+.stock-table .qty-ctl input { width: 70px; }
+.qty-step { width: 32px; height: 36px; border-radius: 10px; border: 1px solid var(--border2); background: var(--surface2);
+  color: var(--text); font-size: 1.1rem; line-height: 1; cursor: pointer; }
+.qty-step:hover:not(:disabled) { border-color: var(--accent); }
+.stock-table input:disabled, .qty-step:disabled { opacity: .4; cursor: not-allowed; }
+.shop-says { font-size: .86rem; font-weight: 600; min-width: 150px; color: var(--c, var(--muted)); }
+.shop-says.st-in { --c: var(--ok); }
+.shop-says.st-few { --c: var(--warn); }
+.shop-says.st-order { --c: var(--teal); }
+.shop-says.st-none { font-weight: 400; }
+/* admin: history */
+.history { list-style: none; margin: 14px 0 6px; padding: 0; }
+.h-item { border-top: 1px solid var(--border); padding: 12px 0; }
+.h-item:first-child { border-top: 0; }
+.h-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+.h-top .muted { font-size: .85rem; }
+.h-now { font-size: .76rem; font-weight: 700; color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, transparent);
+  border-radius: 999px; padding: 2px 10px; }
+.h-restore { margin-left: auto; }
+.h-changes { margin: 6px 0 0; padding-left: 20px; font-size: .9rem; }
+.h-changes li { margin: 2px 0; }
 
 @media print {
   .top, .filters, .builder, .hero .stage, .compare { display: none !important; }
