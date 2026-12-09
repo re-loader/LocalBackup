@@ -193,9 +193,17 @@ html[lang="th"] .hero h1 { letter-spacing: 0; line-height: 1.32; }
 @media (min-width: 900px) { .card-media .dev { --mh: 250px; } .size-mark { display: block; } }
 .size-mark { display: none; position: absolute; left: 18px; bottom: 6px; font-size: clamp(3rem, 6vw, 5.2rem); font-weight: 850;
   letter-spacing: -.04em; line-height: 1; color: color-mix(in srgb, var(--fam) 22%, transparent); pointer-events: none; user-select: none; }
-.photo { max-width: 100%; max-height: 230px; width: auto; height: auto; object-fit: contain; border-radius: 12px;
-  filter: drop-shadow(0 18px 24px rgba(10, 14, 23, .28)); }
-@media (min-width: 900px) { .photo { max-height: 320px; } }
+/* a product photo: Guition's, square, on white - shown as a white tile; the Reload OS screen sits on its corner */
+/* the screen goes on the photo's lower left, over its white margin: not over the board, nor Guition's mark (lower right) */
+.photo-wrap { position: relative; display: block; width: min(calc(100% - 28px), 184px); margin: 0 0 6px 28px; }
+.photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 18px;
+  background: #fff; box-shadow: 0 0 0 1px rgba(10, 14, 23, .06), 0 22px 36px -20px rgba(10, 14, 23, .5); }
+.card-media .photo-wrap .dev.inset { --mh: 62px; position: absolute; left: -28px; bottom: -16px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 14px 26px -10px rgba(10, 14, 23, .65); }
+@media (min-width: 900px) {
+  .photo-wrap { width: min(calc(100% - 40px), 320px); margin-left: 40px; }
+  .card-media .photo-wrap .dev.inset { --mh: 84px; left: -40px; bottom: -28px; }
+}
 .chip-badge { position: absolute; left: 16px; top: 16px; font: 700 .74rem/1 var(--mono); letter-spacing: .02em; color: #fff;
   background: color-mix(in srgb, var(--fam) 88%, #000); padding: 6px 9px; border-radius: 8px; }
 .badge { position: absolute; right: 14px; top: 13px; display: inline-flex; align-items: center; gap: 7px; font-size: .76rem;
