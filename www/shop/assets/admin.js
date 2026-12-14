@@ -7,7 +7,7 @@
   var OPTS = ['bare', 'installed', 'activated'];
   var LOW_DEFAULT = 3;                       // as server.js: the level for "only N left" when it is left empty
   var STOCK_TH = { '': 'ไม่แสดง', count: 'นับจำนวน', 'in': 'มีของ (ไม่นับ)', order: 'สั่งจองได้', out: 'สินค้าหมด' };
-  var FIELD_TH = { bare: 'บอร์ดเปล่า', installed: 'ลง Reload OS', activated: 'เปิดใช้งาน', stock: 'สต็อก', qty: 'จำนวน',
+  var FIELD_TH = { bare: 'บอร์ดเปล่า', installed: 'ลง Reload ROS', activated: 'เปิดใช้งาน', stock: 'สต็อก', qty: 'จำนวน',
                    low: 'เตือนเมื่อเหลือ', restock: 'ของเข้า', show_prices: 'แสดงราคา', note_th: 'หมายเหตุ (ไทย)',
                    note_en: 'หมายเหตุ (อังกฤษ)' };
   var $ = function (id) { return document.getElementById(id); };
