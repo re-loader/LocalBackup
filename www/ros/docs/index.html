@@ -40,7 +40,7 @@
   launcher shows it as a tile; a tap reads it into memory, links it against the firmware and runs it. The app kit builds
   one without the firmware's source.</p>
 
-<div class="download" id="download"><div><h3>App kit 1.5.13</h3><p class="muted" style="margin:0">For Reload OS 1.5.13, and later firmware with app interface 2 · zip, 144 KB</p></div><a class="btn primary" href="../downloads/ReloadOS-1.5.13-appkit.zip" download>Download</a><div class="sha">SHA-256 41b8ed478428056aee88dacd4a64ac62b3cf64c091b1ecd6761a5509b81a2b24</div></div><p class="muted">A device on older firmware needs the kit of its version: <a href="../downloads/ReloadOS-1.5.12-appkit.zip" download>1.5.12</a>, <a href="../downloads/ReloadOS-1.5.11-appkit.zip" download>1.5.11</a>, <a href="../downloads/ReloadOS-1.5.10-appkit.zip" download>1.5.10</a>.</p>
+<div class="download" id="download"><div><h3>App kit 1.5.14</h3><p class="muted" style="margin:0">For Reload OS 1.5.14, and later firmware with app interface 2 · zip, 152 KB</p></div><a class="btn primary" href="../downloads/ReloadOS-1.5.14-appkit.zip" download>Download</a><div class="sha">SHA-256 d664d77d9ccf88510eed6dd88d4e6311b6bc6f097e6de92b4c1f0193e1082215</div></div><p class="muted">A device on older firmware needs the kit of its version: <a href="../downloads/ReloadOS-1.5.13-appkit.zip" download>1.5.13</a>, <a href="../downloads/ReloadOS-1.5.12-appkit.zip" download>1.5.12</a>, <a href="../downloads/ReloadOS-1.5.11-appkit.zip" download>1.5.11</a>, <a href="../downloads/ReloadOS-1.5.10-appkit.zip" download>1.5.10</a>.</p>
 <p class="muted">In it: <code>build.sh</code> and <code>new.sh</code>, the <code>hello</code> example, and
   <code>reloados/</code> - the firmware's <code>ros.h</code>, its configuration and <code>api.txt</code>, the list of
   everything an app may call. A kit belongs to one firmware version (<code>reloados/VERSION</code>); the apps it builds
@@ -53,7 +53,7 @@
     <code>export.sh</code> in the terminal you build from. macOS or Linux. An app built with the 1.4.0 kit (ESP-IDF
     v5.5.4) keeps working on 1.5.0.</p></li>
   <li><p><b>Unpack the kit and build the example</b> - the first build downloads LVGL and the ELF loader.</p>
-    <pre class="code"><code class="lang-bash">unzip ReloadOS-1.5.13-appkit.zip
+    <pre class="code"><code class="lang-bash">unzip ReloadOS-1.5.14-appkit.zip
 cd appkit
 ./build.sh hello            # -> hello/jc1060p470c/hello.elf</code></pre></li>
   <li><p><b>Copy it to the device</b>: open <code>http://&lt;device&gt;/files</code> in a browser (Settings › Remote
@@ -115,6 +115,9 @@ int main(int argc, char *argv[])     /* only hands the app back; the work starts
     <p>Build, install, your own app, what an app can call, the rules, and what each message on the device means.</p></div>
   <div class="card"><div class="ico teal"><i class="i-apps"></i></div><h3><a href="api.html">API reference</a></h3>
     <p>Every function, type and macro of <code>ros.h</code> that an app can use, with the header's own descriptions.</p></div>
+  <div class="card"><div class="ico teal"><i class="i-code"></i></div><h3><a href="../en/mcp.html">With an AI assistant</a></h3>
+    <p>The kit as an MCP server: Claude Code or another assistant writes an app, builds it, puts it on your device and
+      looks at its screen (<a href="../mcp.html">ภาษาไทย</a>).</p></div>
   <div class="card"><div class="ico"><i class="i-refresh"></i></div><h3>Need a function?</h3>
     <p>If an app needs something the firmware does not export, tell <a href="mailto:adisak@re-loader.com">Reloader</a>:
       the next firmware can export it.</p></div>
@@ -124,7 +127,7 @@ int main(int argc, char *argv[])     /* only hands the app back; the work starts
 <footer class="foot">
   <div class="wrap foot-in">
     <div><a class="brand small" href="../en/index.html"><img src="../assets/logo.svg" alt="" width="20" height="20"><span>Reload OS</span></a>
-      <p class="muted">Reload OS 1.5.13 · © 2026 Reloader Co.,Ltd. · <a href="mailto:adisak@re-loader.com">adisak@re-loader.com</a>
+      <p class="muted">Reload OS 1.5.14 · © 2026 Reloader Co.,Ltd. · <a href="mailto:adisak@re-loader.com">adisak@re-loader.com</a>
         ·&nbsp;<a href="https://www.facebook.com/reloados" aria-label="Reload OS on Facebook">Facebook</a></p></div>
     <div class="foot-links"><a href="../en/features.html">Features</a>
 <a href="../en/boards.html">Boards</a>

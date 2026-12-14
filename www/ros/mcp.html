@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สร้างแอปด้วยผู้ช่วย AI (MCP) · Reload OS</title>
+<meta name="description" content="App kit ของ Reload OS ในรูป MCP server: ผู้ช่วย AI เช่น Claude Code เขียนแอป สั่ง build ติดตั้งลงเครื่องที่ต่ออยู่ ดูหน้าจอและแตะจอได้เอง จากโปรเจกต์ไหนก็ได้ในคอมพิวเตอร์ของคุณ">
+<link rel="canonical" href="https://server.re-loader.com/ros/mcp.html">
+<meta property="og:title" content="สร้างแอปด้วยผู้ช่วย AI (MCP) · Reload OS">
+<meta property="og:description" content="App kit ของ Reload OS ในรูป MCP server: ผู้ช่วย AI เช่น Claude Code เขียนแอป สั่ง build ติดตั้งลงเครื่องที่ต่ออยู่ ดูหน้าจอและแตะจอได้เอง จากโปรเจกต์ไหนก็ได้ในคอมพิวเตอร์ของคุณ">
+<meta property="og:image" content="https://server.re-loader.com/ros/assets/shots/launcher.png">
+<meta name="theme-color" content="#0A0E17">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/site.css?v=0da1618595">
+<script>try{var t=localStorage.getItem('ros-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="28" height="28"><span>Reload OS</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Site">
+<a href="features.html">ฟีเจอร์</a>
+<a href="boards.html">บอร์ด</a>
+<a href="products.html">ผลิตภัณฑ์</a>
+<a href="try.html">ลองใช้</a>
+<a href="install.html">ติดตั้ง</a>
+<a href="studio/index.html">Studio</a>
+<a href="docs/index.html" aria-current="page">นักพัฒนา</a>
+<a href="account.html">บัญชี</a>
+<a class="lang" href="en/mcp.html" hreflang="en" lang="en">EN</a>
+      <button class="theme-btn" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">นักพัฒนา</p>
+    <h1>สร้างแอปด้วยผู้ช่วย AI</h1>
+    <p class="lead"><a href="docs/index.html">App kit</a> มี MCP server (Model Context Protocol) มาด้วย
+      ผู้ช่วย AI เช่น Claude Code หรือโปรแกรมอื่นที่รองรับ MCP จึงเขียนแอปสำหรับเครื่อง Reload OS สั่ง build
+      ติดตั้งลงเครื่องบนโต๊ะคุณ ดูหน้าจอ แตะจอ แล้วแก้สิ่งที่เขียนเองได้ คุณแค่บอกว่าแอปต้องทำอะไร</p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:8px">
+  <div class="wrap">
+    <div class="cards">
+      <div class="card"><h3>คืออะไร</h3>
+        <p>ไฟล์เดียวใน kit คือ <code>ros_mcp.py</code> ทำให้ผู้ช่วย AI ใช้คำสั่ง <code>ros</code> ของ kit ได้เป็นเครื่องมือ
+          เทียบกับ Android คือ <code>adb</code> และปุ่ม Build ใช้ Python 3 ไม่ต้องติดตั้งอะไรเพิ่ม</p></div>
+      <div class="card"><h3>ใช้ได้จากทุกโปรเจกต์</h3>
+        <p>ลงทะเบียนครั้งเดียว แล้วใช้ได้ในทุกโฟลเดอร์ที่คุณทำงาน ไม่ต้องเปิดผู้ช่วยในโฟลเดอร์ของ kit
+          ส่วนแอปที่เขียนยังเก็บเป็นโฟลเดอร์ใน kit</p></div>
+      <div class="card"><h3>เห็นผลงานของตัวเอง</h3>
+        <p>ทุกครั้งที่ลองแอป ผู้ช่วยได้ log ของเครื่องและภาพหน้าจอกลับมา อ่านข้อความและปุ่มบนจอ แตะปุ่ม
+          แล้วเก็บสิ่งที่ตรวจแล้วเป็นชุดทดสอบไว้รันซ้ำ</p></div>
+    </div>
+
+    <h2 id="need">สิ่งที่ต้องมี</h2>
+    <ul class="ticks">
+      <li>App kit (<a href="docs/index.html">ดาวน์โหลด</a>) และ Python 3.8 ขึ้นไป ไม่ต้องมี ESP-IDF เพราะ build
+        แอปออนไลน์</li>
+      <li><a href="account.html">Reload OS Account</a> สำหรับ build ออนไลน์</li>
+      <li>เครื่องที่ใช้ Reload OS 1.5.13 ขึ้นไป ที่ activate แล้วหรืออยู่ในช่วงทดลองใช้
+        เครื่องที่ยังไม่ activate เปิดแอปจากไฟล์ไม่ได้</li>
+      <li>ผู้ช่วย AI ที่รองรับ MCP ขั้นตอนด้านล่างเป็นของ Claude Code</li>
+    </ul>
+
+    <h2 id="setup">ตั้งค่าครั้งเดียว</h2>
+    <ol class="steps">
+      <li><h3>แตก kit ไว้ในที่ถาวร</h3>
+        <p>แอปที่ผู้ช่วยเขียนจะเก็บในโฟลเดอร์นี้ และการลงทะเบียนอ้างถึงโฟลเดอร์นี้</p></li>
+      <li><h3>ลงทะเบียน server</h3>
+        <p>ใส่ที่อยู่เต็มของ kit:</p>
+        <pre class="code"><code class="lang-bash">claude mcp add --scope user reloados -- python3 /path/to/appkit/ros_mcp.py</code></pre>
+        <p>ถ้าจะใช้กับโปรเจกต์เดียว ให้ใส่ใน <code>.mcp.json</code> ของโปรเจกต์นั้นแทน
+          โปรแกรม MCP อื่นใช้คำสั่งเดียวกัน:</p>
+        <pre class="code"><code class="lang-json">{ "mcpServers": { "reloados": { "command": "python3", "args": ["/path/to/appkit/ros_mcp.py"] } } }</code></pre>
+        <p><code>python3 ros_mcp.py --check</code> บอกว่าใช้ kit ไหนและมีเครื่องมืออะไรบ้าง</p></li>
+      <li><h3>เข้าสู่ระบบด้วยตัวเอง</h3>
+        <p>ใน terminal ที่โฟลเดอร์ของ kit:</p>
+        <pre class="code"><code class="lang-bash">python3 ros.py login</code></pre>
+        <p>คำสั่งนี้ถามรหัสผ่านของบัญชีทางคีย์บอร์ด ผู้ช่วย AI ไม่มีเครื่องมือสำหรับขั้นนี้ และต้องไม่ถามรหัสผ่านจากคุณ</p></li>
+      <li><h3>ต่อเครื่อง</h3>
+        <p><strong>สาย USB:</strong> ที่เครื่อง เปิด Settings › USB › <strong>Install apps over USB</strong>
+          แล้วเสียบสายที่ช่องเดียวกับที่ใช้ติดตั้ง Reload OS ผู้ช่วยจะต่อเอง</p>
+        <p><strong>เครือข่าย:</strong> ที่เครื่อง เปิด Settings › <strong>Remote desktop</strong>
+          แล้วคุณรันเองในโฟลเดอร์ของ kit: <code>python3 ros.py connect &lt;address&gt;</code>
+          รหัสผ่านของ Remote desktop คุณต้องพิมพ์เองเช่นกัน</p></li>
+    </ol>
+
+    <h2 id="use">จากนั้นก็สั่งได้เลย</h2>
+    <p>ในโปรเจกต์ไหนก็ได้ ด้วยคำพูดของคุณเอง:</p>
+    <div class="callout"><p style="margin:0">"สร้างแอป Reload OS ชื่อ counter มีตัวเลขใหญ่กับปุ่มกดบวกหนึ่ง
+      แล้วลองบนเครื่องที่ต่อสาย USB อยู่"</p></div>
+    <p>สิ่งที่ผู้ช่วยทำ:</p>
+    <ol>
+      <li>อ่านคู่มือของ kit ว่าแอปคืออะไร และกฎที่ถ้าทำผิดเครื่องจะเริ่มระบบใหม่</li>
+      <li>เริ่มแอปจากตัวอย่าง Hello</li>
+      <li>ตรวจชื่อฟังก์ชันกับรายการของ firmware ก่อนใช้ทุกครั้ง เพราะแอปเรียกได้เฉพาะสิ่งที่ firmware เปิดให้
+        และเครื่องจะไม่รับแอปที่ต้องการมากกว่านั้น</li>
+      <li>เขียนซอร์ส แล้ว build ติดตั้ง และเปิดแอปในขั้นเดียว</li>
+      <li>ดูภาพหน้าจอและ log แตะปุ่ม แล้วแก้ซอร์สจนถูก</li>
+      <li>เก็บขั้นตอนที่ตรวจแล้วเป็น UI test ไว้รันหลังแก้ครั้งต่อไป</li>
+    </ol>
+    <p>ถ้าแอป crash เครื่องจะเริ่มระบบใหม่ และผู้ช่วยได้บันทึก crash พร้อมชื่อฟังก์ชันและบรรทัดของซอร์สที่เกิดเหตุ</p>
+
+    <h2 id="tools">เครื่องมือ</h2>
+    <div class="table"><table>
+      <thead><tr><th>สำหรับ</th><th>เครื่องมือ</th></tr></thead>
+      <tbody>
+        <tr><td>คู่มือและ API</td><td><code>guide</code>, <code>kit</code>, <code>api</code>, <code>boards</code>, <code>devices</code></td></tr>
+        <tr><td>แอป</td><td><code>new_app</code>, <code>build</code></td></tr>
+        <tr><td>เครื่อง</td><td><code>connect_usb</code>, <code>disconnect</code>, <code>device</code>, <code>apps</code>, <code>open_app</code>, <code>home</code>, <code>restart</code></td></tr>
+        <tr><td>ลองการแก้ไข</td><td><code>run</code> (build ติดตั้ง เปิด log ภาพหน้าจอ), <code>install</code></td></tr>
+        <tr><td>หน้าจอ</td><td><code>screenshot</code>, <code>ui</code>, <code>tap</code>, <code>press</code>, <code>swipe</code>, <code>test</code>, <code>log</code></td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted">แต่ละตัวคือคำสั่งหนึ่งของ <code>ros</code>: <a href="docs/guide.html">คู่มือ app kit</a>
+      (ภาษาอังกฤษ) อธิบายว่าทำอะไร</p>
+
+    <div class="cards">
+      <div class="card"><h3>สิ่งที่ยังเป็นของคุณ</h3>
+        <ul>
+          <li>รหัสผ่านของบัญชีและของเครื่อง ไม่มีเครื่องมือใดพิมพ์แทนคุณ</li>
+          <li>ตัวเครื่อง ผู้ช่วยเปลี่ยนการตั้งค่า อัปเดต Reload OS หรือ activate เครื่องไม่ได้</li>
+          <li>สวิตช์ Install apps over USB ปิดอยู่ทุกเครื่องจนกว่าเจ้าของจะเปิดเอง</li>
+        </ul></div>
+      <div class="card"><h3>ควรรู้</h3>
+        <ul>
+          <li>Build ออนไลน์ส่งซอร์สของแอปไปที่ build service ของ Reloader ถ้าต้องการเก็บไว้ในเครื่อง
+            ให้ build ด้วย ESP-IDF v6.1 ในคอมพิวเตอร์ของคุณแทน</li>
+          <li>Build ครั้งแรกของแต่ละบอร์ดใช้เวลาราวสิบนาที ครั้งถัดไปไม่ถึงหนึ่งนาที</li>
+          <li>ภาพหน้าจอคือสิ่งที่แอปวาด ไม่ใช่การมองกระจกจริง</li>
+          <li>ทดสอบแล้วบน Mac กับ Claude Code และเครื่องที่ต่อสาย USB ส่วน Windows ผู้ช่วยตัวอื่น
+            และการต่อทางเครือข่าย ยังไม่ได้ทดสอบ</li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><a class="brand small" href="index.html"><img src="assets/logo.svg" alt="" width="20" height="20"><span>Reload OS</span></a>
+      <p class="muted">Reload OS 1.5.14 · © 2026 Reloader Co.,Ltd. · <a href="mailto:adisak@re-loader.com">adisak@re-loader.com</a>
+        ·&nbsp;<a href="https://www.facebook.com/reloados" aria-label="Reload OS on Facebook">Facebook</a></p></div>
+    <div class="foot-links"><a href="features.html">ฟีเจอร์</a>
+<a href="boards.html">บอร์ด</a>
+<a href="products.html">ผลิตภัณฑ์</a>
+<a href="try.html">ลองใช้</a>
+<a href="install.html">ติดตั้ง</a>
+<a href="studio/index.html">Studio</a>
+<a href="docs/index.html" aria-current="page">นักพัฒนา</a>
+<a href="account.html">บัญชี</a>
+<a class="lang" href="en/mcp.html" hreflang="en" lang="en">EN</a></div>
+  </div>
+</footer>
+<script src="assets/site.js?v=23e3142f98"></script>
+</body>
+</html>
