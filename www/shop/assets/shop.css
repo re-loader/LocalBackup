@@ -119,10 +119,11 @@ html[lang="th"] .hero h1 { letter-spacing: 0; line-height: 1.32; }
 }
 
 /* the device frame: a screen in a bezel, the picture at the panel's own ratio */
-.dev { aspect-ratio: var(--r); padding: 2.4%; border-radius: clamp(10px, 4.5%, 18px);
+.dev { padding: 2.4%; border-radius: clamp(10px, 4.5%, 18px);
   background: linear-gradient(155deg, #343a47, #12151c 45%, #090b10);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09), inset 0 1px 0 rgba(255, 255, 255, .12), var(--shadow-lg); }
-.dev img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; border-radius: clamp(4px, 2%, 8px);
+/* the ratio is the picture's, not the frame's: the bezel's padding would otherwise crop the screen's edges */
+.dev img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: cover; object-position: top left; border-radius: clamp(4px, 2%, 8px);
   background: #05070b; }
 
 /* sections */
