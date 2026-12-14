@@ -1,4 +1,4 @@
-/* Reload OS website: menu, light / dark, the API filter, colours for C and shell code */
+/* Reload ROS website: menu, light / dark, the API filter, colours for C and shell code */
 (function () {
   var nav = document.getElementById('site-nav'), menu = document.querySelector('.menu-btn');
   if (menu) menu.addEventListener('click', function () {

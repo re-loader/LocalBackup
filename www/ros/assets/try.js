@@ -1,4 +1,4 @@
-/* The "Try it" page: the real Reload OS UI as WebAssembly (tools/sim/web.sh) in the page's canvas - one screen per load,
+/* The "Try it" page: the real Reload ROS UI as WebAssembly (tools/sim/web.sh) in the page's canvas - one screen per load,
  * chosen by ?screen= (switching reloads the page: one renderer a page) */
 (function () {
   var stage = document.getElementById('sim-stage');
@@ -47,7 +47,7 @@
       arguments: [s.w + 'x' + s.h].concat(location.hash === '#log' ? ['log', '1'] : [], ['theme', light ? '1' : '0', 'free', '0', 'wifi', 'connected']).concat(s.args || [], ['live']),
       locateFile: function (p) { return base + p + ver; },
       print: function () {},
-      printErr: function (t) { if (window.console) console.log('[Reload OS] ' + t); },
+      printErr: function (t) { if (window.console) console.log('[Reload ROS] ' + t); },
       onAbort: function () { fail(stage.dataset.crashed); }
     }).then(function () {
       load.classList.add('done');

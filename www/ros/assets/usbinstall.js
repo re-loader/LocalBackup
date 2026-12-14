@@ -1,4 +1,4 @@
-/* An app's .elf onto a Reload OS device over its USB cable (Web Serial: Chrome or Edge on a computer). The device
+/* An app's .elf onto a Reload ROS device over its USB cable (Web Serial: Chrome or Edge on a computer). The device
  * takes it only while Settings › USB › Install apps over USB is on; it checks the file, keeps it on its flash drive
  * and restarts. Used by the Install an app page (installapp.js) and by Studio (Export › Onto the device).
  *

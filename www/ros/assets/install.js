@@ -20,7 +20,7 @@
     btn.hidden = false;
     document.querySelectorAll('[data-port]').forEach(function (p) { p.hidden = p.dataset.port !== b.port; });
     info.textContent = '';
-    info.append('Reload OS ' + fw.version + ' · ' + b.name + ' · ' + b.chip + ' · ' + (b.bytes / 1048576).toFixed(0) +
+    info.append('Reload ROS ' + fw.version + ' · ' + b.name + ' · ' + b.chip + ' · ' + (b.bytes / 1048576).toFixed(0) +
                 ' MB · SHA-256 ', el('code', b.sha256));
     try { history.replaceState(null, '', '?board=' + b.id); } catch (e) {}
   }

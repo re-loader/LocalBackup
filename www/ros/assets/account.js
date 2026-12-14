@@ -1,4 +1,4 @@
-/* The account page (pages/<lang>/account.html): the Reload OS Account - sign in, add a device by the code on its
+/* The account page (pages/<lang>/account.html): the Reload ROS Account - sign in, add a device by the code on its
  * screen, the devices and what they run. The account is Studio's (the same sign-in in this browser: one key in
  * localStorage); the texts are the page's (its "acct-texts" block). */
 (function () {
@@ -148,7 +148,7 @@
       .replace('%l', d.licensed ? T.licensed : d.activating ? T.activating : d.trial > 0 ? fill(T.trial, d.trial)
         : d.trial === 0 ? T.freeLocked : T.free);
   }
-  /* how a device is (it says so at each check-in, Reload OS 1.5.13 on): a badge for what needs a look, and its numbers */
+  /* how a device is (it says so at each check-in, Reload ROS 1.5.13 on): a badge for what needs a look, and its numbers */
   function stateBadge(d) {
     return d.state && d.state !== 'ok' && T.states[d.state] ? el('span', 'badge warn', T.states[d.state]) : '';
   }
@@ -238,7 +238,7 @@
     });
   }
 
-  /* A device's settings from here (Android's managed configurations; Reload OS 1.5.13 on): what it said it has, changed
+  /* A device's settings from here (Android's managed configurations; Reload ROS 1.5.13 on): what it said it has, changed
    * here and taken by the device within minutes. Save: this device; Save to all: every device of the account that takes
    * them (copy one kiosk's setup to the others). Folded while nothing waits. */
   var all = [], setOpen = {};

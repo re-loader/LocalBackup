@@ -1,4 +1,4 @@
-/* The Install an app page: an .elf file from this computer onto a Reload OS device over its USB cable
+/* The Install an app page: an .elf file from this computer onto a Reload ROS device over its USB cable
  * (usbinstall.js: Web Serial). The texts are the page's (data-*); what a device says for itself is English. */
 (function () {
   var box = document.getElementById('appinstall');

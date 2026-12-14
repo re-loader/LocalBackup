@@ -1,5 +1,5 @@
 /* The key desk (admin/index.html): product keys made, listed and revoked by people at Reloader. The sign-in is the
- * Reload OS Account's (the same one in this browser as the account page and Studio: one key in localStorage); whether
+ * Reload ROS Account's (the same one in this browser as the account page and Studio: one key in localStorage); whether
  * that account may use the desk is the server's word (its list of admins). The keys come only in the answers to the
  * signed-in admin and stay hidden on the page until "Show the keys" is ticked. Apps given to accounts are the account
  * server's (api/account/admin/apps, its own ADMIN_EMAILS): the section shows only to someone on that list.
@@ -18,7 +18,7 @@
     bad_count: '1 to 100 keys at a time', rate_limited: 'Too many for today: ask for a higher limit, or wait', bad_key: 'Not a product key',
     key_unknown: 'Not a key of this server', no_account_server: 'The account service does not answer: try again in a moment',
     not_found: 'Not found', upload_off: 'Publishing here is off on this server', not_newer: 'Not newer than the version on the server',
-    not_tested: 'Only a file that ran on that board', bad_version: 'A Reload OS version is three numbers, like 1.5.10', too_large: 'The file is too large', bad_app: 'Not an app file', shop_closed: 'The shop is off on this server', 'Wrong email or password': 'Wrong email or password' };
+    not_tested: 'Only a file that ran on that board', bad_version: 'A Reload ROS version is three numbers, like 1.5.10', too_large: 'The file is too large', bad_app: 'Not an app file', shop_closed: 'The shop is off on this server', 'Wrong email or password': 'Wrong email or password' };
   try { account = JSON.parse(localStorage.getItem(KEY)); } catch (e) { account = null; }
 
   /* ---------------------------------------------------------------- Thai
@@ -28,8 +28,8 @@
   var LANG = 'th';
   try { if (localStorage.getItem('ros-desk-lang') === 'en') LANG = 'en'; } catch (e) { /* Thai */ }
   var TH = {
-    'Make product keys for a customer, see every key and who used it, the keys bought online, and manage the apps devices can get. For people at Reloader: sign in with a Reload OS Account that is on the desk\'s list.':
-      'ออก product key ให้ลูกค้า ดู key ทั้งหมดและเครื่องที่ใช้ ดู key ที่ซื้อออนไลน์ และจัดการแอปของเครื่อง สำหรับทีม Reloader: ลงชื่อเข้าใช้ด้วย Reload OS Account ที่มีสิทธิ์',
+    'Make product keys for a customer, see every key and who used it, the keys bought online, and manage the apps devices can get. For people at Reloader: sign in with a Reload ROS Account that is on the desk\'s list.':
+      'ออก product key ให้ลูกค้า ดู key ทั้งหมดและเครื่องที่ใช้ ดู key ที่ซื้อออนไลน์ และจัดการแอปของเครื่อง สำหรับทีม Reloader: ลงชื่อเข้าใช้ด้วย Reload ROS Account ที่มีสิทธิ์',
     'This page needs JavaScript.': 'หน้านี้ต้องใช้ JavaScript', 'Loading…': 'กำลังโหลด…', 'Sign in': 'ลงชื่อเข้าใช้', 'Email': 'อีเมล', 'Password': 'รหัสผ่าน',
     'Signed in as': 'ลงชื่อเข้าใช้ในชื่อ', 'Sign out': 'ออกจากระบบ', 'Keys': 'Key', 'Bought online': 'ซื้อออนไลน์', 'Apps': 'แอป', 'Accounts': 'บัญชี',
     'Make keys': 'ออก key', 'How many': 'จำนวน', 'For whom - customer, invoice': 'สำหรับใคร - ลูกค้า, ใบแจ้งหนี้', 'Copy': 'คัดลอก', 'Copied': 'คัดลอกแล้ว',
@@ -59,9 +59,9 @@
     'Not a product key': 'ไม่ใช่ product key', 'Not a key of this server': 'ไม่ใช่ key ของเซิร์ฟเวอร์นี้',
     'The account service does not answer: try again in a moment': 'บริการบัญชีไม่ตอบ: ลองใหม่อีกครู่', 'Not found': 'ไม่พบ',
     'Publishing here is off on this server': 'เซิร์ฟเวอร์นี้ปิดการเผยแพร่จากหน้านี้', 'Not newer than the version on the server': 'ไม่ใหม่กว่ารุ่นบนเซิร์ฟเวอร์',
-    'Only a file that ran on that board': 'เฉพาะไฟล์ที่รันบนบอร์ดนั้นแล้ว', 'The file is too large': 'ไฟล์ใหญ่เกินไป', 'Not an app file': 'ไม่ใช่ไฟล์แอป', 'A Reload OS version is three numbers, like 1.5.10': 'รุ่นของ Reload OS เป็นเลขสามตัว เช่น 1.5.10',
-    'needs Reload OS {0}': 'ต้องใช้ Reload OS {0} ขึ้นไป', 'any Reload OS': 'Reload OS ทุกรุ่น', 'The oldest Reload OS this app opens on': 'รุ่น Reload OS ขั้นต่ำที่เปิดแอปนี้ได้',
-    'The oldest Reload OS {0} for {1} opens on, like 1.5.10. Empty: any.': 'รุ่น Reload OS ขั้นต่ำที่เปิด {0} บน {1} ได้ เช่น 1.5.10 เว้นว่าง: ทุกรุ่น',
+    'Only a file that ran on that board': 'เฉพาะไฟล์ที่รันบนบอร์ดนั้นแล้ว', 'The file is too large': 'ไฟล์ใหญ่เกินไป', 'Not an app file': 'ไม่ใช่ไฟล์แอป', 'A Reload ROS version is three numbers, like 1.5.10': 'รุ่นของ Reload ROS เป็นเลขสามตัว เช่น 1.5.10',
+    'needs Reload ROS {0}': 'ต้องใช้ Reload ROS {0} ขึ้นไป', 'any Reload ROS': 'Reload ROS ทุกรุ่น', 'The oldest Reload ROS this app opens on': 'รุ่น Reload ROS ขั้นต่ำที่เปิดแอปนี้ได้',
+    'The oldest Reload ROS {0} for {1} opens on, like 1.5.10. Empty: any.': 'รุ่น Reload ROS ขั้นต่ำที่เปิด {0} บน {1} ได้ เช่น 1.5.10 เว้นว่าง: ทุกรุ่น',
     'The shop is off on this server': 'เซิร์ฟเวอร์นี้ปิดร้านอยู่', 'Wrong email or password': 'อีเมลหรือรหัสผ่านไม่ถูกต้อง', 'Sign in first': 'ลงชื่อเข้าใช้ก่อน',
     'This account may not use the key desk': 'บัญชีนี้ไม่มีสิทธิ์ใช้ Key desk', 'The mail could not be sent': 'ส่งอีเมลไม่ได้', 'The account is disabled': 'บัญชีถูกปิดอยู่',
     'An account of the key desk is not closed here': 'ปิดหรือลบบัญชีของ Key desk จากหน้านี้ไม่ได้',
@@ -421,12 +421,12 @@
         var li = el('li'), what = el('div', 'store-board');
         what.appendChild(el('span', 'desk-dev', a.board));
         what.appendChild(el('span', 'muted', a.version + ' · ' + sizeText(a.size) + ' · ' + day(a.published)));
-        if (a.minFw !== undefined) {                          // the oldest Reload OS it opens on: older devices are not offered it
-          var need = el('button', 'acct-link store-need', a.minFw ? T('needs Reload OS {0}', a.minFw) : T('any Reload OS'));
+        if (a.minFw !== undefined) {                          // the oldest Reload ROS it opens on: older devices are not offered it
+          var need = el('button', 'acct-link store-need', a.minFw ? T('needs Reload ROS {0}', a.minFw) : T('any Reload ROS'));
           need.type = 'button';
-          need.title = T('The oldest Reload OS this app opens on');
+          need.title = T('The oldest Reload ROS this app opens on');
           need.addEventListener('click', function () {
-            var v = prompt(T('The oldest Reload OS {0} for {1} opens on, like 1.5.10. Empty: any.', a.name, a.board), a.minFw || '');
+            var v = prompt(T('The oldest Reload ROS {0} for {1} opens on, like 1.5.10. Empty: any.', a.name, a.board), a.minFw || '');
             if (v == null || v.trim() === (a.minFw || '')) return;
             storeCall('/minfw', { board: a.board, id: a.id, minFw: v.trim() });
           });
@@ -702,7 +702,7 @@
     list.forEach(function (d) {
       var line = el('div', 'desk-devline');
       line.appendChild(el('span', 'desk-dev', d.device));
-      line.appendChild(el('span', null, (d.name || '') + ' · ' + d.board + ' · Reload OS ' + (d.fw || '?') + ' · ' +
+      line.appendChild(el('span', null, (d.name || '') + ' · ' + d.board + ' · Reload ROS ' + (d.fw || '?') + ' · ' +
         (d.licensed ? T('activated') : d.trial > 0 ? T('trial, {0} days left', d.trial) : T('not activated')) + ' · ' + T('heard of {0}', day(d.seen))));
       var out = el('button', 'acct-link', T('Remove'));
       out.type = 'button';

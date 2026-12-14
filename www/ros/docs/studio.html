@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Studio · Reload OS</title>
-<meta name="description" content="Reload OS Studio: design an app's screens in the browser on the real interface, try them, and export C for the app kit.">
+<title>Studio · Reload ROS</title>
+<meta name="description" content="Reload ROS Studio: design an app's screens in the browser on the real interface, try them, and export C for the app kit.">
 <link rel="canonical" href="https://server.re-loader.com/ros/docs/studio.html">
-<meta property="og:title" content="Studio · Reload OS">
-<meta property="og:description" content="Reload OS Studio: design an app's screens in the browser on the real interface, try them, and export C for the app kit.">
+<meta property="og:title" content="Studio · Reload ROS">
+<meta property="og:description" content="Reload ROS Studio: design an app's screens in the browser on the real interface, try them, and export C for the app kit.">
 <meta property="og:image" content="https://server.re-loader.com/ros/assets/shots/launcher.png">
 <meta name="theme-color" content="#0A0E17">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
-<link rel="stylesheet" href="../assets/site.css?v=0da1618595">
+<link rel="stylesheet" href="../assets/site.css?v=58e66e9823">
 <script>try{var t=localStorage.getItem('ros-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="../en/index.html"><img src="../assets/logo.svg" alt="" width="28" height="28"><span>Reload OS</span></a>
+    <a class="brand" href="../en/index.html"><img src="../assets/logo.svg" alt="" width="28" height="28"><span>Reload ROS</span></a>
     <button class="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
     <nav id="site-nav" class="site-nav" aria-label="Site">
 <a href="../en/features.html">Features</a>
@@ -35,7 +35,7 @@
   </div>
 </header>
 <main id="main">
-<div class="docs"><aside class="docs-side"><nav aria-label="Developer docs"><p class="toc-title">Developers</p><ul class="docs-nav"><li><a href="index.html">Overview &amp; download</a></li><li><a href="android.html">Coming from Android</a></li><li><a href="studio.html" aria-current=page>Studio</a></li><li><a href="arduino.html">Arduino IDE</a></li><li><a href="guide.html">App kit guide</a></li><li><a href="api.html">API reference</a></li></ul></nav></aside><article class="docs-main"><h1>Reload OS Studio</h1>
+<div class="docs"><aside class="docs-side"><nav aria-label="Developer docs"><p class="toc-title">Developers</p><ul class="docs-nav"><li><a href="index.html">Overview &amp; download</a></li><li><a href="android.html">Coming from Android</a></li><li><a href="studio.html" aria-current=page>Studio</a></li><li><a href="arduino.html">Arduino IDE</a></li><li><a href="guide.html">App kit guide</a></li><li><a href="api.html">API reference</a></li></ul></nav></aside><article class="docs-main"><h1>Reload ROS Studio</h1>
 <p class="lead">A screen designer in the browser, in the manner of Android Studio's layout editor. The screen in the middle
   is the real interface: the same LVGL, shell, fonts and theme as on a device, compiled to WebAssembly. What you draw
   exports as C for the app kit. Know Android? <a href="android.html">Coming from Android</a> says what each thing is
@@ -102,8 +102,8 @@
     board you picked: copy it into <code>apps/</code> on the device's flash drive or SD card and restart the device. A
     compiler error comes back into Problems. Nothing of your app stays on the server.</p></li>
   <li><p><b>Export › Onto a board over USB</b> builds the same <code>.elf</code> and copies it straight onto a device
-    on a USB cable (Chrome or Edge; a Reload OS newer than 1.5.1): switch on Settings › USB › Install apps over USB at
-    the device, connect the socket Reload OS was installed through, and pick its port when the browser asks. The
+    on a USB cable (Chrome or Edge; a Reload ROS newer than 1.5.1): switch on Settings › USB › Install apps over USB at
+    the device, connect the socket Reload ROS was installed through, and pick its port when the browser asks. The
     device checks the app, keeps it and restarts with it on the home screen. An <code>.elf</code> you already have
     goes the same way from <a href="../en/install-app.html">Install an app</a>.</p></li>
   <li><p><b>Export › Project folder</b> gives a zip of the app's folder instead, for the app kit on your own machine
@@ -134,7 +134,7 @@ cd appkit
     accents, the common marks, and Thai: those the file has - and the app carries them at the sizes the design uses
     (<code>main/ui_font_&lt;name&gt;_&lt;size&gt;.c</code>), so the device shows what Studio shows. A letter the font
     lacks comes from the system's font. A Thai font at a large size adds some 50 KB a size; the font file's licence must
-    allow putting it into your app. An app with a font of its own needs Reload OS 1.5.10 or newer.</li>
+    allow putting it into your app. An app with a font of its own needs Reload ROS 1.5.10 or newer.</li>
   <li><b>Sounds</b> (Project › Assets): + adds a sound file (WAV, MP3, OGG, M4A), ● records one with the microphone -
     press ■ to stop, a minute at most. Either becomes 16 kHz mono, as a device plays it; a widget's event or a screen
     plays it (<i>Play a sound</i>).</li>
@@ -155,7 +155,7 @@ cd appkit
 </table>
 <p><b>Export › Arduino sketch</b> gives the same files as a sketch for the Arduino IDE - <code>myapp.ino</code> is
   <code>app.c</code>, the pictures and sounds are in <code>data/</code> - which builds and uploads with the IDE's
-  Reload OS boards: <a href="arduino.html">Arduino IDE</a>.</p>
+  Reload ROS boards: <a href="arduino.html">Arduino IDE</a>.</p>
 
 <h2 id="notes">Good to know</h2>
 <ul>
@@ -189,9 +189,9 @@ cd appkit
 </main>
 <footer class="foot">
   <div class="wrap foot-in">
-    <div><a class="brand small" href="../en/index.html"><img src="../assets/logo.svg" alt="" width="20" height="20"><span>Reload OS</span></a>
-      <p class="muted">Reload OS 1.5.14 · © 2026 Reloader Co.,Ltd. · <a href="mailto:adisak@re-loader.com">adisak@re-loader.com</a>
-        ·&nbsp;<a href="https://www.facebook.com/reloados" aria-label="Reload OS on Facebook">Facebook</a></p></div>
+    <div><a class="brand small" href="../en/index.html"><img src="../assets/logo.svg" alt="" width="20" height="20"><span>Reload ROS</span></a>
+      <p class="muted">Reload ROS 1.5.15 · © 2026 Reloader Co.,Ltd. · <a href="mailto:adisak@re-loader.com">adisak@re-loader.com</a>
+        ·&nbsp;<a href="https://www.facebook.com/reloados" aria-label="Reload ROS on Facebook">Facebook</a></p></div>
     <div class="foot-links"><a href="../en/features.html">Features</a>
 <a href="../en/boards.html">Boards</a>
 <a href="../en/products.html">Products</a>
@@ -203,6 +203,6 @@ cd appkit
 <a href="https://reloadros.com/shop/en/">Shop</a></div>
   </div>
 </footer>
-<script src="../assets/site.js?v=23e3142f98"></script>
+<script src="../assets/site.js?v=1093182f14"></script>
 </body>
 </html>

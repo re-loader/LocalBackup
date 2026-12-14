@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ติดตั้ง · Reload OS</title>
-<meta name="description" content="ติดตั้ง Reload OS ลงบอร์ดจอสัมผัส ESP32-P4, ESP32-S3 หรือ ESP32-S31 จากเบราว์เซอร์: เลือกบอร์ด เสียบ USB แล้วกด Install ใช้ Chrome หรือ Edge บนคอมพิวเตอร์">
+<title>ติดตั้ง · Reload ROS</title>
+<meta name="description" content="ติดตั้ง Reload ROS ลงบอร์ดจอสัมผัส ESP32-P4, ESP32-S3 หรือ ESP32-S31 จากเบราว์เซอร์: เลือกบอร์ด เสียบ USB แล้วกด Install ใช้ Chrome หรือ Edge บนคอมพิวเตอร์">
 <link rel="canonical" href="https://server.re-loader.com/ros/install.html">
-<meta property="og:title" content="ติดตั้ง · Reload OS">
-<meta property="og:description" content="ติดตั้ง Reload OS ลงบอร์ดจอสัมผัส ESP32-P4, ESP32-S3 หรือ ESP32-S31 จากเบราว์เซอร์: เลือกบอร์ด เสียบ USB แล้วกด Install ใช้ Chrome หรือ Edge บนคอมพิวเตอร์">
+<meta property="og:title" content="ติดตั้ง · Reload ROS">
+<meta property="og:description" content="ติดตั้ง Reload ROS ลงบอร์ดจอสัมผัส ESP32-P4, ESP32-S3 หรือ ESP32-S31 จากเบราว์เซอร์: เลือกบอร์ด เสียบ USB แล้วกด Install ใช้ Chrome หรือ Edge บนคอมพิวเตอร์">
 <meta property="og:image" content="https://server.re-loader.com/ros/assets/shots/launcher.png">
 <meta name="theme-color" content="#0A0E17">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<link rel="stylesheet" href="assets/site.css?v=0da1618595">
+<link rel="stylesheet" href="assets/site.css?v=58e66e9823">
 <script>try{var t=localStorage.getItem('ros-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="28" height="28"><span>Reload OS</span></a>
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="28" height="28"><span>Reload ROS</span></a>
     <button class="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
     <nav id="site-nav" class="site-nav" aria-label="Site">
 <a href="features.html">ฟีเจอร์</a>
@@ -39,16 +39,16 @@
 <section class="page-head">
   <div class="wrap">
     <p class="eyebrow">ติดตั้ง</p>
-    <h1>ติดตั้ง Reload OS จากเบราว์เซอร์</h1>
-    <p class="lead">เลือกบอร์ด เสียบสาย USB แล้วกด Install เบราว์เซอร์จะเขียน Reload OS ลงบอร์ดให้
+    <h1>ติดตั้ง Reload ROS จากเบราว์เซอร์</h1>
+    <p class="lead">เลือกบอร์ด เสียบสาย USB แล้วกด Install เบราว์เซอร์จะเขียน Reload ROS ลงบอร์ดให้
       ไม่ต้องดาวน์โหลดหรือติดตั้งโปรแกรมใด ใช้ Chrome หรือ Edge บนคอมพิวเตอร์ (Windows, macOS, Linux)</p>
   </div>
 </section>
 
 <section class="sec" style="padding-top:8px">
   <div class="wrap" id="install" data-base="firmware/"
-       data-version="Reload OS %s เฉพาะตัวระบบ - แอปติดตั้งเพิ่มภายหลัง"
-       data-missing="สำเนาเว็บนี้ไม่มีไฟล์ image: ติดตั้งได้ที่ https://os.re-loader.com/install.html"
+       data-version="Reload ROS %s เฉพาะตัวระบบ - แอปติดตั้งเพิ่มภายหลัง"
+       data-missing="สำเนาเว็บนี้ไม่มีไฟล์ image: ติดตั้งได้ที่ https://reloadros.com/install.html"
        data-tried="เขียนจากเบราว์เซอร์แล้ว" data-untried="ยังไม่ได้ลองเขียนจากเบราว์เซอร์">
     <ol class="steps">
       <li><h3>เลือกบอร์ด</h3>
@@ -70,7 +70,7 @@
         <p><strong>ทุกอย่างในบอร์ดจะถูกลบ</strong> - firmware เดิมที่มากับบอร์ด การตั้งค่า และไฟล์
           จากหน้านี้ใส่ firmware เดิมของผู้ขายกลับไม่ได้</p>
         <p><esp-web-install-button id="install-btn" hidden>
-          <button slot="activate" class="btn primary" type="button">ติดตั้ง Reload OS</button>
+          <button slot="activate" class="btn primary" type="button">ติดตั้ง Reload ROS</button>
           <span slot="unsupported" class="callout">เบราว์เซอร์นี้เข้าถึงพอร์ต USB serial ไม่ได้
             เปิดหน้านี้ใน Chrome หรือ Edge บนคอมพิวเตอร์</span>
           <span slot="not-allowed" class="callout">ตัวติดตั้งทำงานบนหน้า HTTPS เท่านั้น</span>
@@ -82,7 +82,7 @@
       <div class="card"><h3>หลังติดตั้ง</h3>
         <ul>
           <li>บอร์ดเริ่มใหม่ ขึ้นหน้าหลักในราว 5 วินาที</li>
-          <li>เริ่มต้นเป็นรุ่นฟรี เข้าสู่ระบบ Reload OS Account (Settings › Account) เพื่อทดลองใช้ได้ครบ 30 วัน (ครั้งเดียวต่อเครื่อง) จากนั้นเป็นรุ่นฟรีจนกว่าจะใส่ product key:
+          <li>เริ่มต้นเป็นรุ่นฟรี เข้าสู่ระบบ Reload ROS Account (Settings › Account) เพื่อทดลองใช้ได้ครบ 30 วัน (ครั้งเดียวต่อเครื่อง) จากนั้นเป็นรุ่นฟรีจนกว่าจะใส่ product key:
             Settings › About (<a href="features.html">รุ่นฟรีขาดอะไรบ้าง</a>)</li>
           <li>flash drive ว่าง: แอปมาจาก <a href="studio/index.html">Studio</a> หรือ
             <a href="docs/index.html">app kit</a> และใส่ลงเครื่องทางสายเส้นเดิมได้เลย:
@@ -102,14 +102,14 @@
   </div>
 </section>
 <script type="module" src="assets/esp-web-tools/install-button.js?v=6838875cf0"></script>
-<script src="assets/install.js?v=af40a27da5"></script>
+<script src="assets/install.js?v=e3f7a8d1bf"></script>
 
 </main>
 <footer class="foot">
   <div class="wrap foot-in">
-    <div><a class="brand small" href="index.html"><img src="assets/logo.svg" alt="" width="20" height="20"><span>Reload OS</span></a>
-      <p class="muted">Reload OS 1.5.14 · © 2026 Reloader Co.,Ltd. · <a href="mailto:adisak@re-loader.com">adisak@re-loader.com</a>
-        ·&nbsp;<a href="https://www.facebook.com/reloados" aria-label="Reload OS on Facebook">Facebook</a></p></div>
+    <div><a class="brand small" href="index.html"><img src="assets/logo.svg" alt="" width="20" height="20"><span>Reload ROS</span></a>
+      <p class="muted">Reload ROS 1.5.15 · © 2026 Reloader Co.,Ltd. · <a href="mailto:adisak@re-loader.com">adisak@re-loader.com</a>
+        ·&nbsp;<a href="https://www.facebook.com/reloados" aria-label="Reload ROS on Facebook">Facebook</a></p></div>
     <div class="foot-links"><a href="features.html">ฟีเจอร์</a>
 <a href="boards.html">บอร์ด</a>
 <a href="products.html">ผลิตภัณฑ์</a>
@@ -122,6 +122,6 @@
 <a class="lang" href="en/install.html" hreflang="en" lang="en">EN</a></div>
   </div>
 </footer>
-<script src="assets/site.js?v=23e3142f98"></script>
+<script src="assets/site.js?v=1093182f14"></script>
 </body>
 </html>

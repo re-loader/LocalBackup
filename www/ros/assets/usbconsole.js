@@ -1,4 +1,4 @@
-/* The USB console page: a Reload OS device's commands and files over its USB cable (Web Serial: Chrome or Edge on a
+/* The USB console page: a Reload ROS device's commands and files over its USB cable (Web Serial: Chrome or Edge on a
  * computer). The device answers only while Settings › USB › Commands over USB is on; its side is main/ros_usbcon.c,
  * the protocol docs/drivers/usbconsole.md (tools/usbfile.py is the same on the command line). Every answer is lines
  * among the device's log, the last one "ok" or "error: ...". The texts are the page's (data-*); what a device says is

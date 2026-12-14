@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coming from Android · Reload OS</title>
-<meta name="description" content="Reload OS for Android developers: Studio, layouts, activities, APKs and the SDK you know from Android, and what each is called on Reload OS.">
+<title>Coming from Android · Reload ROS</title>
+<meta name="description" content="Reload ROS for Android developers: Studio, layouts, activities, APKs and the SDK you know from Android, and what each is called on Reload ROS.">
 <link rel="canonical" href="https://server.re-loader.com/ros/docs/android.html">
-<meta property="og:title" content="Coming from Android · Reload OS">
-<meta property="og:description" content="Reload OS for Android developers: Studio, layouts, activities, APKs and the SDK you know from Android, and what each is called on Reload OS.">
+<meta property="og:title" content="Coming from Android · Reload ROS">
+<meta property="og:description" content="Reload ROS for Android developers: Studio, layouts, activities, APKs and the SDK you know from Android, and what each is called on Reload ROS.">
 <meta property="og:image" content="https://server.re-loader.com/ros/assets/shots/launcher.png">
 <meta name="theme-color" content="#0A0E17">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
-<link rel="stylesheet" href="../assets/site.css?v=0da1618595">
+<link rel="stylesheet" href="../assets/site.css?v=58e66e9823">
 <script>try{var t=localStorage.getItem('ros-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="../en/index.html"><img src="../assets/logo.svg" alt="" width="28" height="28"><span>Reload OS</span></a>
+    <a class="brand" href="../en/index.html"><img src="../assets/logo.svg" alt="" width="28" height="28"><span>Reload ROS</span></a>
     <button class="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
     <nav id="site-nav" class="site-nav" aria-label="Site">
 <a href="../en/features.html">Features</a>
@@ -36,7 +36,7 @@
 </header>
 <main id="main">
 <div class="docs"><aside class="docs-side"><nav aria-label="Developer docs"><p class="toc-title">Developers</p><ul class="docs-nav"><li><a href="index.html">Overview &amp; download</a></li><li><a href="android.html" aria-current=page>Coming from Android</a></li><li><a href="studio.html">Studio</a></li><li><a href="arduino.html">Arduino IDE</a></li><li><a href="guide.html">App kit guide</a></li><li><a href="api.html">API reference</a></li></ul></nav></aside><article class="docs-main"><h1>Coming from Android</h1>
-<p class="lead">Reload OS follows the model you know from Android: a system with a launcher and Settings, apps that are
+<p class="lead">Reload ROS follows the model you know from Android: a system with a launcher and Settings, apps that are
   files you install, a Studio with a layout editor and an emulator, and an SDK. The device is an ESP32 touch screen
   instead of a phone, and the language is C. This page says what each thing you know is called here.</p>
 <p><a class="btn primary" href="../studio/index.html">Open Studio</a> <a class="btn" href="index.html">Get the app kit</a></p>
@@ -66,8 +66,8 @@
 
 <h3 id="tools">The tools</h3>
 <div class="table map"><table>
-  <tr><th>Android</th><th>Reload OS</th><th>Good to know</th></tr>
-  <tr><td>Android Studio</td><td><a href="studio.html">Reload OS Studio</a></td><td>In the browser</td></tr>
+  <tr><th>Android</th><th>Reload ROS</th><th>Good to know</th></tr>
+  <tr><td>Android Studio</td><td><a href="studio.html">Reload ROS Studio</a></td><td>In the browser</td></tr>
   <tr><td>Layout editor, XML layouts</td><td>Studio's Design view; the design is a <code>.design</code> file</td>
     <td>Exported as C (<code>ui.c</code>): built when the app is compiled, not inflated on the device</td></tr>
   <tr><td>Emulator, layout preview</td><td>Studio › Run, and the <a href="../en/try.html">Try it</a> page</td>
@@ -83,14 +83,14 @@
     <td>Settings › About keeps the record of a crash</td></tr>
   <tr><td>developer.android.com</td><td>The <a href="guide.html">app kit guide</a> and the
     <a href="api.html">API reference</a></td><td></td></tr>
-  <tr><td>Google account</td><td>The <a href="../en/account.html">Reload OS Account</a></td>
+  <tr><td>Google account</td><td>The <a href="../en/account.html">Reload ROS Account</a></td>
     <td>Optional. Studio's sign-in; a device joins by a code on its screen (in the firmware after 1.5.1) and is then
       listed with what it runs</td></tr>
 </table></div>
 
 <h3 id="app">An app</h3>
 <div class="table map"><table>
-  <tr><th>Android</th><th>Reload OS</th><th>Good to know</th></tr>
+  <tr><th>Android</th><th>Reload ROS</th><th>Good to know</th></tr>
   <tr><td>APK</td><td>An <code>.elf</code> file</td><td>One file: the code, the pictures and the sounds</td></tr>
   <tr><td><code>AndroidManifest.xml</code>: label and icon</td><td><code>ROS_ELFAPP_META(name, icon, colour)</code></td>
     <td>The launcher reads it without loading the app</td></tr>
@@ -107,7 +107,7 @@
 
 <h3 id="layouts">Layouts</h3>
 <div class="table map"><table>
-  <tr><th>Android</th><th>Reload OS</th><th>Good to know</th></tr>
+  <tr><th>Android</th><th>Reload ROS</th><th>Good to know</th></tr>
   <tr><td><code>LinearLayout</code>, vertical or horizontal</td><td>Column, Row</td><td>Gap, along, across, wrap</td></tr>
   <tr><td><code>FrameLayout</code>, <code>ConstraintLayout</code></td><td>Free area</td>
     <td>A widget is anchored to a corner, an edge or the centre, with an offset</td></tr>
@@ -122,7 +122,7 @@
 
 <h3 id="widgets">Widgets</h3>
 <div class="table map"><table>
-  <tr><th>Android</th><th>Reload OS</th><th>Good to know</th></tr>
+  <tr><th>Android</th><th>Reload ROS</th><th>Good to know</th></tr>
   <tr><td><code>TextView</code>, <code>EditText</code></td><td>Label, Text field</td><td>The system's keyboard comes up by itself</td></tr>
   <tr><td><code>Button</code>, <code>ImageButton</code>, <code>ToggleButton</code></td>
     <td>Button, Picture button, a Button with Toggle</td><td></td></tr>
@@ -138,7 +138,7 @@
 
 <h3 id="resources">Resources</h3>
 <div class="table map"><table>
-  <tr><th>Android</th><th>Reload OS</th><th>Good to know</th></tr>
+  <tr><th>Android</th><th>Reload ROS</th><th>Good to know</th></tr>
   <tr><td><code>res/drawable</code>, <code>res/raw</code></td><td>Assets: pictures and sounds</td>
     <td>Inside the <code>.elf</code>; <code>ui_picture()</code>, <code>ui_sound()</code></td></tr>
   <tr><td><code>colors.xml</code></td><td>Colours of the app</td>
@@ -153,7 +153,7 @@
 
 <h3 id="code">Code</h3>
 <div class="table map"><table>
-  <tr><th>Android</th><th>Reload OS</th><th>Good to know</th></tr>
+  <tr><th>Android</th><th>Reload ROS</th><th>Good to know</th></tr>
   <tr><td>Kotlin, Java</td><td>C</td><td>With LVGL 9.2 for the interface</td></tr>
   <tr><td><code>findViewById(R.id.title)</code></td><td><code>ui.title</code></td><td>The widget's Id in Studio</td></tr>
   <tr><td><code>setOnClickListener { }</code></td><td>Attributes › Events - or <i>Call a function</i></td>
@@ -181,7 +181,7 @@
         }
     }
 }</code></pre>
-<p>On Reload OS the layout is Studio's <code>ui.c</code>, and this is all of your <code>app.c</code> besides the lines
+<p>On Reload ROS the layout is Studio's <code>ui.c</code>, and this is all of your <code>app.c</code> besides the lines
   Studio writes for the launcher's tile. In Studio the button's event is <i>Call a function</i>, <code>on_save</code> -
   or, with no code at all, <i>Set a text</i>.</p>
 <pre class="code"><code class="lang-c">#include "ui.h"
@@ -222,16 +222,16 @@ static void destroy(void)                /* onDestroy() */
     use <code>float</code> or integers.</li>
 </ul>
 
-<h2 id="not-yet">What Android has and Reload OS does not yet</h2>
+<h2 id="not-yet">What Android has and Reload ROS does not yet</h2>
 <p>A log window, string resources for several languages, an app
   store, and signed apps. If you miss one of them, tell <a href="mailto:adisak@re-loader.com">Reloader</a>.</p>
 </article></div>
 </main>
 <footer class="foot">
   <div class="wrap foot-in">
-    <div><a class="brand small" href="../en/index.html"><img src="../assets/logo.svg" alt="" width="20" height="20"><span>Reload OS</span></a>
-      <p class="muted">Reload OS 1.5.14 · © 2026 Reloader Co.,Ltd. · <a href="mailto:adisak@re-loader.com">adisak@re-loader.com</a>
-        ·&nbsp;<a href="https://www.facebook.com/reloados" aria-label="Reload OS on Facebook">Facebook</a></p></div>
+    <div><a class="brand small" href="../en/index.html"><img src="../assets/logo.svg" alt="" width="20" height="20"><span>Reload ROS</span></a>
+      <p class="muted">Reload ROS 1.5.15 · © 2026 Reloader Co.,Ltd. · <a href="mailto:adisak@re-loader.com">adisak@re-loader.com</a>
+        ·&nbsp;<a href="https://www.facebook.com/reloados" aria-label="Reload ROS on Facebook">Facebook</a></p></div>
     <div class="foot-links"><a href="../en/features.html">Features</a>
 <a href="../en/boards.html">Boards</a>
 <a href="../en/products.html">Products</a>
@@ -243,6 +243,6 @@ static void destroy(void)                /* onDestroy() */
 <a href="https://reloadros.com/shop/en/">Shop</a></div>
   </div>
 </footer>
-<script src="../assets/site.js?v=23e3142f98"></script>
+<script src="../assets/site.js?v=1093182f14"></script>
 </body>
 </html>

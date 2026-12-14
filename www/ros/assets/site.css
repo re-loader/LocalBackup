@@ -1,4 +1,4 @@
-/* Reload OS website - the device's own palette (main/ros_services.c: PAL_DARK, PAL_LIGHT) */
+/* Reload ROS website - the device's own palette (main/ros_services.c: PAL_DARK, PAL_LIGHT) */
 :root {
   --bg: #0A0E17; --surface: #121827; --surface2: #1C2436; --border: #242D45; --text: #E8ECF5; --muted: #8A93A8;
   --dim: #4A5270; --accent: #FF6B35; --accent2: #2EC4B6; --ok: #3DDC84; --warn: #FFC145; --err: #FF4D6D;

@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Developers · Reload OS</title>
-<meta name="description" content="Build apps for Reload OS devices with the app kit: the download, a quick start, the rules, the guide and the API reference.">
+<title>Developers · Reload ROS</title>
+<meta name="description" content="Build apps for Reload ROS devices with the app kit: the download, a quick start, the rules, the guide and the API reference.">
 <link rel="canonical" href="https://server.re-loader.com/ros/docs/">
-<meta property="og:title" content="Developers · Reload OS">
-<meta property="og:description" content="Build apps for Reload OS devices with the app kit: the download, a quick start, the rules, the guide and the API reference.">
+<meta property="og:title" content="Developers · Reload ROS">
+<meta property="og:description" content="Build apps for Reload ROS devices with the app kit: the download, a quick start, the rules, the guide and the API reference.">
 <meta property="og:image" content="https://server.re-loader.com/ros/assets/shots/launcher.png">
 <meta name="theme-color" content="#0A0E17">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
-<link rel="stylesheet" href="../assets/site.css?v=0da1618595">
+<link rel="stylesheet" href="../assets/site.css?v=58e66e9823">
 <script>try{var t=localStorage.getItem('ros-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="../en/index.html"><img src="../assets/logo.svg" alt="" width="28" height="28"><span>Reload OS</span></a>
+    <a class="brand" href="../en/index.html"><img src="../assets/logo.svg" alt="" width="28" height="28"><span>Reload ROS</span></a>
     <button class="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
     <nav id="site-nav" class="site-nav" aria-label="Site">
 <a href="../en/features.html">Features</a>
@@ -35,12 +35,12 @@
   </div>
 </header>
 <main id="main">
-<div class="docs"><aside class="docs-side"><nav aria-label="Developer docs"><p class="toc-title">Developers</p><ul class="docs-nav"><li><a href="index.html" aria-current=page>Overview &amp; download</a></li><li><a href="android.html">Coming from Android</a></li><li><a href="studio.html">Studio</a></li><li><a href="arduino.html">Arduino IDE</a></li><li><a href="guide.html">App kit guide</a></li><li><a href="api.html">API reference</a></li></ul></nav></aside><article class="docs-main"><h1>Build apps for Reload OS</h1>
+<div class="docs"><aside class="docs-side"><nav aria-label="Developer docs"><p class="toc-title">Developers</p><ul class="docs-nav"><li><a href="index.html" aria-current=page>Overview &amp; download</a></li><li><a href="android.html">Coming from Android</a></li><li><a href="studio.html">Studio</a></li><li><a href="arduino.html">Arduino IDE</a></li><li><a href="guide.html">App kit guide</a></li><li><a href="api.html">API reference</a></li></ul></nav></aside><article class="docs-main"><h1>Build apps for Reload ROS</h1>
 <p class="lead">An app is a small ELF file in the <code>apps/</code> folder of the device's flash drive or SD card. The
   launcher shows it as a tile; a tap reads it into memory, links it against the firmware and runs it. The app kit builds
   one without the firmware's source.</p>
 
-<div class="download" id="download"><div><h3>App kit 1.5.14</h3><p class="muted" style="margin:0">For Reload OS 1.5.14, and later firmware with app interface 2 · zip, 152 KB</p></div><a class="btn primary" href="../downloads/ReloadOS-1.5.14-appkit.zip" download>Download</a><div class="sha">SHA-256 d664d77d9ccf88510eed6dd88d4e6311b6bc6f097e6de92b4c1f0193e1082215</div></div><p class="muted">A device on older firmware needs the kit of its version: <a href="../downloads/ReloadOS-1.5.13-appkit.zip" download>1.5.13</a>, <a href="../downloads/ReloadOS-1.5.12-appkit.zip" download>1.5.12</a>, <a href="../downloads/ReloadOS-1.5.11-appkit.zip" download>1.5.11</a>, <a href="../downloads/ReloadOS-1.5.10-appkit.zip" download>1.5.10</a>.</p>
+<div class="download" id="download"><div><h3>App kit 1.5.15</h3><p class="muted" style="margin:0">For Reload ROS 1.5.15, and later firmware with app interface 2 · zip, 152 KB</p></div><a class="btn primary" href="../downloads/ReloadOS-1.5.15-appkit.zip" download>Download</a><div class="sha">SHA-256 c8103f9ea58e1092979d52a8c660d63f230bf605f6d3047198827cc285a111c0</div></div><p class="muted">A device on older firmware needs the kit of its version: <a href="../downloads/ReloadOS-1.5.14-appkit.zip" download>1.5.14</a>, <a href="../downloads/ReloadOS-1.5.13-appkit.zip" download>1.5.13</a>, <a href="../downloads/ReloadOS-1.5.12-appkit.zip" download>1.5.12</a>, <a href="../downloads/ReloadOS-1.5.11-appkit.zip" download>1.5.11</a>, <a href="../downloads/ReloadOS-1.5.10-appkit.zip" download>1.5.10</a>.</p>
 <p class="muted">In it: <code>build.sh</code> and <code>new.sh</code>, the <code>hello</code> example, and
   <code>reloados/</code> - the firmware's <code>ros.h</code>, its configuration and <code>api.txt</code>, the list of
   everything an app may call. A kit belongs to one firmware version (<code>reloados/VERSION</code>); the apps it builds
@@ -48,12 +48,12 @@
 
 <h2 id="quick-start">Quick start</h2>
 <ol class="steps">
-  <li><p><b>Install ESP-IDF v6.1</b> - exactly this version, the one the firmware is built with since Reload OS 1.5.0
+  <li><p><b>Install ESP-IDF v6.1</b> - exactly this version, the one the firmware is built with since Reload ROS 1.5.0
     - with the target of your board's chip, and run its
     <code>export.sh</code> in the terminal you build from. macOS or Linux. An app built with the 1.4.0 kit (ESP-IDF
     v5.5.4) keeps working on 1.5.0.</p></li>
   <li><p><b>Unpack the kit and build the example</b> - the first build downloads LVGL and the ELF loader.</p>
-    <pre class="code"><code class="lang-bash">unzip ReloadOS-1.5.14-appkit.zip
+    <pre class="code"><code class="lang-bash">unzip ReloadOS-1.5.15-appkit.zip
 cd appkit
 ./build.sh hello            # -> hello/jc1060p470c/hello.elf</code></pre></li>
   <li><p><b>Copy it to the device</b>: open <code>http://&lt;device&gt;/files</code> in a browser (Settings › Remote
@@ -126,9 +126,9 @@ int main(int argc, char *argv[])     /* only hands the app back; the work starts
 </main>
 <footer class="foot">
   <div class="wrap foot-in">
-    <div><a class="brand small" href="../en/index.html"><img src="../assets/logo.svg" alt="" width="20" height="20"><span>Reload OS</span></a>
-      <p class="muted">Reload OS 1.5.14 · © 2026 Reloader Co.,Ltd. · <a href="mailto:adisak@re-loader.com">adisak@re-loader.com</a>
-        ·&nbsp;<a href="https://www.facebook.com/reloados" aria-label="Reload OS on Facebook">Facebook</a></p></div>
+    <div><a class="brand small" href="../en/index.html"><img src="../assets/logo.svg" alt="" width="20" height="20"><span>Reload ROS</span></a>
+      <p class="muted">Reload ROS 1.5.15 · © 2026 Reloader Co.,Ltd. · <a href="mailto:adisak@re-loader.com">adisak@re-loader.com</a>
+        ·&nbsp;<a href="https://www.facebook.com/reloados" aria-label="Reload ROS on Facebook">Facebook</a></p></div>
     <div class="foot-links"><a href="../en/features.html">Features</a>
 <a href="../en/boards.html">Boards</a>
 <a href="../en/products.html">Products</a>
@@ -140,6 +140,6 @@ int main(int argc, char *argv[])     /* only hands the app back; the work starts
 <a href="https://reloadros.com/shop/en/">Shop</a></div>
   </div>
 </footer>
-<script src="../assets/site.js?v=23e3142f98"></script>
+<script src="../assets/site.js?v=1093182f14"></script>
 </body>
 </html>

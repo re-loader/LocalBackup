@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Build apps with an AI assistant (MCP) · Reload OS</title>
-<meta name="description" content="The Reload OS app kit as an MCP server: an AI assistant such as Claude Code writes an app, builds it, puts it on a connected device, looks at its screen and taps it - from any project on your computer.">
+<title>Build apps with an AI assistant (MCP) · Reload ROS</title>
+<meta name="description" content="The Reload ROS app kit as an MCP server: an AI assistant such as Claude Code writes an app, builds it, puts it on a connected device, looks at its screen and taps it - from any project on your computer.">
 <link rel="canonical" href="https://server.re-loader.com/ros/en/mcp.html">
-<meta property="og:title" content="Build apps with an AI assistant (MCP) · Reload OS">
-<meta property="og:description" content="The Reload OS app kit as an MCP server: an AI assistant such as Claude Code writes an app, builds it, puts it on a connected device, looks at its screen and taps it - from any project on your computer.">
+<meta property="og:title" content="Build apps with an AI assistant (MCP) · Reload ROS">
+<meta property="og:description" content="The Reload ROS app kit as an MCP server: an AI assistant such as Claude Code writes an app, builds it, puts it on a connected device, looks at its screen and taps it - from any project on your computer.">
 <meta property="og:image" content="https://server.re-loader.com/ros/assets/shots/launcher.png">
 <meta name="theme-color" content="#0A0E17">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
-<link rel="stylesheet" href="../assets/site.css?v=0da1618595">
+<link rel="stylesheet" href="../assets/site.css?v=58e66e9823">
 <script>try{var t=localStorage.getItem('ros-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="../en/index.html"><img src="../assets/logo.svg" alt="" width="28" height="28"><span>Reload OS</span></a>
+    <a class="brand" href="../en/index.html"><img src="../assets/logo.svg" alt="" width="28" height="28"><span>Reload ROS</span></a>
     <button class="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
     <nav id="site-nav" class="site-nav" aria-label="Site">
 <a href="../en/features.html">Features</a>
@@ -41,7 +41,7 @@
     <p class="eyebrow">Developers</p>
     <h1>Build apps with an AI assistant</h1>
     <p class="lead">The <a href="../docs/index.html">app kit</a> has an MCP server (Model Context Protocol). With it an
-      AI assistant - Claude Code, or another program that speaks MCP - writes an app for a Reload OS device, builds it,
+      AI assistant - Claude Code, or another program that speaks MCP - writes an app for a Reload ROS device, builds it,
       puts it on the device on your desk, looks at the screen and taps it, and corrects what it wrote. You say what the
       app should do.</p>
   </div>
@@ -66,8 +66,8 @@
     <ul class="ticks">
       <li>The app kit (<a href="../docs/index.html">download</a>) and Python 3.8 or newer. ESP-IDF is not needed: apps
         are built online.</li>
-      <li>A <a href="account.html">Reload OS Account</a>, for the online build.</li>
-      <li>A device with Reload OS 1.5.13 or newer, activated or in its trial - a device that is not activated runs no
+      <li>A <a href="account.html">Reload ROS Account</a>, for the online build.</li>
+      <li>A device with Reload ROS 1.5.13 or newer, activated or in its trial - a device that is not activated runs no
         apps from files.</li>
       <li>An AI assistant that speaks MCP. The steps below are Claude Code's.</li>
     </ul>
@@ -90,7 +90,7 @@
           you for the password.</p></li>
       <li><h3>Connect a device</h3>
         <p><strong>USB cable:</strong> at the device, Settings › USB › <strong>Install apps over USB</strong>: on. Plug
-          it into the socket Reload OS was installed through. The assistant connects it by itself.</p>
+          it into the socket Reload ROS was installed through. The assistant connects it by itself.</p>
         <p><strong>Network:</strong> at the device, Settings › <strong>Remote desktop</strong>: on. Then, yourself, in
           the kit's folder: <code>python3 ros.py connect &lt;address&gt;</code> - the remote desktop's password is
           yours to type as well.</p></li>
@@ -98,7 +98,7 @@
 
     <h2 id="use">Then ask</h2>
     <p>In any project, in your own words:</p>
-    <div class="callout"><p style="margin:0">"Make a Reload OS app called counter: a big number and a button that adds
+    <div class="callout"><p style="margin:0">"Make a Reload ROS app called counter: a big number and a button that adds
       one. Try it on the device on the USB cable."</p></div>
     <p>What the assistant does with it:</p>
     <ol>
@@ -131,7 +131,7 @@
       <div class="card"><h3>What stays yours</h3>
         <ul>
           <li>The passwords: your account's and the device's. There is no tool that types them</li>
-          <li>The device: the assistant cannot change its settings, update Reload OS or activate it</li>
+          <li>The device: the assistant cannot change its settings, update Reload ROS or activate it</li>
           <li>The switch: apps over USB is off on every device until its owner switches it on</li>
         </ul></div>
       <div class="card"><h3>Good to know</h3>
@@ -150,9 +150,9 @@
 </main>
 <footer class="foot">
   <div class="wrap foot-in">
-    <div><a class="brand small" href="../en/index.html"><img src="../assets/logo.svg" alt="" width="20" height="20"><span>Reload OS</span></a>
-      <p class="muted">Reload OS 1.5.14 · © 2026 Reloader Co.,Ltd. · <a href="mailto:adisak@re-loader.com">adisak@re-loader.com</a>
-        ·&nbsp;<a href="https://www.facebook.com/reloados" aria-label="Reload OS on Facebook">Facebook</a></p></div>
+    <div><a class="brand small" href="../en/index.html"><img src="../assets/logo.svg" alt="" width="20" height="20"><span>Reload ROS</span></a>
+      <p class="muted">Reload ROS 1.5.15 · © 2026 Reloader Co.,Ltd. · <a href="mailto:adisak@re-loader.com">adisak@re-loader.com</a>
+        ·&nbsp;<a href="https://www.facebook.com/reloados" aria-label="Reload ROS on Facebook">Facebook</a></p></div>
     <div class="foot-links"><a href="../en/features.html">Features</a>
 <a href="../en/boards.html">Boards</a>
 <a href="../en/products.html">Products</a>
@@ -165,6 +165,6 @@
 <a class="lang" href="../mcp.html" hreflang="th" lang="th">ไทย</a></div>
   </div>
 </footer>
-<script src="../assets/site.js?v=23e3142f98"></script>
+<script src="../assets/site.js?v=1093182f14"></script>
 </body>
 </html>
