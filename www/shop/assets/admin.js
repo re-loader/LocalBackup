@@ -217,7 +217,7 @@
         return say('ยังไม่ได้ตั้งรหัสผ่านของหน้านี้ ตั้งจาก Mac ในออฟฟิศ:<br><code>ssh -t -i ~/.ssh/office_server_ed25519 ' +
           'Administrator@192.168.1.99 "powershell -ExecutionPolicy Bypass -File C:\\ReloaderShop\\set-password.ps1"</code>', 'warn');
       }
-      if (r.status === 403) return say('เปิดหน้านี้ผ่าน <a href="https://server.re-loader.com/shop/admin/">https://server.re-loader.com/shop/admin/</a>', 'warn');
+      if (r.status === 403) return say('เปิดหน้านี้ผ่าน <a href="https://reloadros.com/shop/admin/">https://reloadros.com/shop/admin/</a>', 'warn');
       say('เซิร์ฟเวอร์ราคาตอบไม่ได้ตอนนี้ (' + r.status + ') ลองใหม่อีกครั้ง', 'err');
     }, function () { say('เชื่อมต่อเซิร์ฟเวอร์ราคาไม่ได้ ลองใหม่อีกครั้ง', 'err'); });
   }
@@ -241,7 +241,7 @@
         var m = Math.max(1, Math.ceil(((r.data && r.data.retry_after) || 900) / 60));
         return showLogin('ใส่รหัสผ่านผิดหลายครั้ง ลองใหม่ในอีกประมาณ ' + m + ' นาที');
       }
-      if (r.status === 403) return showLogin('เปิดหน้านี้ผ่าน https://server.re-loader.com/shop/admin/');
+      if (r.status === 403) return showLogin('เปิดหน้านี้ผ่าน https://reloadros.com/shop/admin/');
       if (r.status === 503) return load();
       showLogin('เข้าสู่ระบบไม่ได้ตอนนี้ (' + r.status + ')');
     }, function () { btn.disabled = false; showLogin('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้'); });
@@ -313,7 +313,7 @@
 
   var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   if (location.protocol !== 'https:' && !local) {
-    say('หน้านี้ใช้ได้ผ่าน https เท่านั้น: <a href="https://server.re-loader.com/shop/admin/">https://server.re-loader.com/shop/admin/</a>', 'warn');
+    say('หน้านี้ใช้ได้ผ่าน https เท่านั้น: <a href="https://reloadros.com/shop/admin/">https://reloadros.com/shop/admin/</a>', 'warn');
   } else {
     load();
   }
