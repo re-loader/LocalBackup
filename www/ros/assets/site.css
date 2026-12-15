@@ -288,12 +288,13 @@ h2:hover .anchor, h3:hover .anchor { opacity: 1; text-decoration: none; }
 .foot-links a { color: var(--muted); }
 .foot-links a[aria-current] { color: var(--text); }
 
-/* icons: the device's own drawings (main/assets/icons) and a few more, tinted by the mask */
-.i-chip { --i: url(icons/chip.png); }
-.i-database { --i: url(icons/database.png); } .i-globe { --i: url(icons/globe.png); }
-.i-heartbeat { --i: url(icons/heartbeat.png); } .i-hotspot { --i: url(icons/hotspot.png); } .i-idcard { --i: url(icons/idcard.png); }
-.i-screen { --i: url(icons/screen.png); }
-.i-stopwatch { --i: url(icons/stopwatch.png); } .i-usb { --i: url(icons/usb.svg); } .i-apps { --i: url(icons/apps.svg); }
+/* icons: the device's own drawings (tools/mkicons.py's shapes as SVG: its 22 px pictures were stretched to 28 px here)
+   and a few more, tinted by the mask */
+.i-chip { --i: url(icons/chip.svg); }
+.i-database { --i: url(icons/database.svg); } .i-globe { --i: url(icons/globe.svg); }
+.i-heartbeat { --i: url(icons/heartbeat.svg); } .i-hotspot { --i: url(icons/hotspot.svg); } .i-idcard { --i: url(icons/idcard.svg); }
+.i-screen { --i: url(icons/screen.svg); }
+.i-stopwatch { --i: url(icons/stopwatch.svg); } .i-usb { --i: url(icons/usb.svg); } .i-apps { --i: url(icons/apps.svg); }
 .i-shield { --i: url(icons/shield.svg); } .i-code { --i: url(icons/code.svg); } .i-qr { --i: url(icons/qr.svg); }
 .i-factory { --i: url(icons/factory.svg); } .i-key { --i: url(icons/key.svg); } .i-refresh { --i: url(icons/refresh.svg); }
 
