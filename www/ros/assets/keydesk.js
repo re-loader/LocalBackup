@@ -2,7 +2,8 @@
  * Reload ROS Account's (the same one in this browser as the account page and Studio: one key in localStorage); whether
  * that account may use the desk is the server's word (its list of admins). The keys come only in the answers to the
  * signed-in admin and stay hidden on the page until "Show the keys" is ticked. Apps given to accounts are the account
- * server's (api/account/admin/apps, its own ADMIN_EMAILS): the section shows only to someone on that list.
+ * server's (api/account/admin/apps, its own ADMIN_EMAILS): the Accounts tab, and the accounts in an app's card on the
+ * Apps tab (who gets it: all, or the chosen ones), show only to someone on that list.
  * The keys and the accounts are asked for a page at a time (PAGE lines), by what Find and the choices beside it say:
  * the servers look, and the page holds what it shows - not every key and every account there is. The query goes in
  * the request's body (POST .../keys/find, .../admin/find): a piece of a key or an address is in no logged URL. A
@@ -38,8 +39,8 @@
     'All': 'ทั้งหมด', 'Unused': 'ยังไม่ใช้', 'Used': 'ใช้แล้ว', 'Revoked': 'เพิกถอนแล้ว', 'Show the keys': 'แสดง key', 'Reload': 'โหลดใหม่',
     'State': 'สถานะ', 'Device': 'เครื่อง', 'Made': 'วันที่ออก', 'Note': 'หมายเหตุ', 'Order': 'คำสั่งซื้อ', 'Buyer': 'ผู้ซื้อ', 'Amount': 'ยอดเงิน', 'Mail': 'อีเมล',
     'Apps on the update server': 'แอปบนเซิร์ฟเวอร์อัปเดต',
-    'Public: in Settings › Apps › Get apps on every device of that board. Not public: only on the devices of accounts it is given to (Accounts).':
-      'Public: แสดงใน Settings › Apps › Get apps ของทุกเครื่องในบอร์ดนั้น ไม่ Public: เฉพาะเครื่องของบัญชีที่ได้รับแอป (แท็บบัญชี)',
+    'Open an app to choose who gets it: all accounts, or only the chosen ones. Public: in Settings › Apps › Get apps on every device of that board.':
+      'เปิดแอปเพื่อเลือกว่าใครได้รับ: ทุกบัญชี หรือเฉพาะบัญชีที่เลือก Public: แสดงใน Settings › Apps › Get apps ของทุกเครื่องในบอร์ดนั้น',
     '+ New app or version': '+ แอปใหม่หรือรุ่นใหม่', 'Show all boards': 'แสดงทุกบอร์ด', 'Fold all': 'พับทั้งหมด',
     'Publishing here is off on this server.': 'เซิร์ฟเวอร์นี้ปิดการเผยแพร่จากหน้านี้', 'Public - on every device of that board': 'Public - ทุกเครื่องของบอร์ดนั้น',
     'This file ran on that board': 'ไฟล์นี้รันบนบอร์ดนั้นแล้ว', 'Publish': 'เผยแพร่', 'Cancel': 'ยกเลิก', 'New account: email': 'บัญชีใหม่: อีเมล', 'Name': 'ชื่อ',
@@ -84,6 +85,14 @@
     '{0} app(s) · {1} public releases · {2} private': '{0} แอป · Public {1} รายการ · Private {2} รายการ', 'No app here.': 'ไม่มีแอป',
     'No app on the server yet.': 'ยังไม่มีแอปบนเซิร์ฟเวอร์', 'for {0}': 'สำหรับ {0}', '{0} there now': 'ตอนนี้มีรุ่น {0}', 'new there': 'ใหม่',
     'Not newer: raise its version.txt and build it again.': 'ไม่ใหม่กว่า: เพิ่มเลขใน version.txt แล้ว build ใหม่',
+    'Who gets it': 'ใครได้รับแอป', 'All accounts': 'ทุกบัญชี', 'Chosen accounts only': 'เฉพาะบัญชีที่เลือก',
+    'Public on {0} of {1} boards': 'Public {0} จาก {1} บอร์ด',
+    'Every device is offered it. The accounts below count once it is not public.': 'ทุกเครื่องเห็นแอปนี้ รายชื่อด้านล่างมีผลเมื่อแอปไม่ Public',
+    'Show {0} to all accounts - every device of these boards: {1}?': 'ให้ทุกบัญชีเห็น {0} - ทุกเครื่องของบอร์ดเหล่านี้: {1}?',
+    'Show {0} only to the accounts it is given to ({1} now)? Other devices are no longer offered it or its updates; one that has it keeps it.':
+      'ให้เฉพาะบัญชีที่ได้รับแอปเห็น {0} (ตอนนี้ {1} บัญชี)? เครื่องอื่นจะไม่เห็นแอปและอัปเดตอีก เครื่องที่ติดตั้งแล้วยังใช้ต่อได้',
+    'Given to {0} account(s)': 'ให้แล้ว {0} บัญชี', '{0} account(s)': '{0} บัญชี', 'Not given to any account yet.': 'ยังไม่ได้ให้บัญชีใด',
+    'Give {0} to an account: email': 'ให้ {0} กับบัญชี: อีเมล',
     'Publish {0} {1} for {2} - on every device of it?': 'เผยแพร่ {0} {1} สำหรับ {2} - ให้ทุกเครื่องเห็น?',
     'Publish {0} {1} for {2} - for the accounts it is given to?': 'เผยแพร่ {0} {1} สำหรับ {2} - เฉพาะบัญชีที่ได้รับแอป?',
     /* accounts */
@@ -203,6 +212,7 @@
       view('desk-in');
       load();
       loadStore();
+      loadGivenAll();
       loadAccounts();
       loadLog();
     }, function (x) {
@@ -226,7 +236,9 @@
     api(ACCOUNT, 'POST', '/logout').catch(function () { /* signed out here anyway */ }).then(function () {
       setAccount(null);
       keys = made = accounts = storeApps = [];
-      keysAll = acctAll = null;
+      keysAll = acctAll = givenN = null;
+      givenTo = {};
+      $('desk-store-list').replaceChildren();
       keysAt = keysTotal = acctAt = acctTotal = 0;
       $('desk-store').hidden = true;
       pickFile(null);
@@ -404,18 +416,22 @@
     order.forEach(function (id) {
       var list = groups[id], first = list[0], card = el('details', 'store-card'), head = el('summary', 'store-head');
       card.open = !!unfolded[id];
-      card.addEventListener('toggle', function () { unfolded[id] = card.open; });
+      card.addEventListener('toggle', function () {
+        unfolded[id] = card.open;
+        if (card.open && givenN && !givenTo[id]) loadGiven(id, 0);
+      });
       var pub = list.filter(function (a) { return a.public; }).length;
       var vers = list.map(function (a) { return a.version; }).filter(function (v, i, all) { return all.indexOf(v) === i; });
       var title = el('div', 'store-title');
       title.appendChild(el('h3', null, first.name));
       title.appendChild(el('p', 'muted', id + ' · ' + (vers.length === 1 ? vers[0] : T('{0} versions', vers.length)) + ' · ' +
-        T(list.length === 1 ? '{0} board' : '{0} boards', list.length)));
+        T(list.length === 1 ? '{0} board' : '{0} boards', list.length) + (givenN && givenN[id] ? ' · ' + T('{0} account(s)', givenN[id]) : '')));
       head.appendChild(icon(el('div'), first));
       head.appendChild(title);
       head.appendChild(el('span', 'store-badge' + (pub ? ' on' : ''), pub === list.length ? T('Public') : pub ? T('{0}/{1} public', pub, list.length) : T('Private')));
       head.appendChild(el('span', 'store-fold'));
       card.appendChild(head);
+      card.appendChild(whoGets(id, storeApps.filter(function (a) { return a.id === id; })));
       var rows = el('ul', 'store-boards');
       list.forEach(function (a) {
         var li = el('li'), what = el('div', 'store-board');
@@ -468,6 +484,102 @@
     $('desk-store-more').textContent = order.length ? '' : find ? T('No app here.') : T('No app on the server yet.');
     $('desk-store-fold').hidden = !order.length;
     $('desk-store-fold').textContent = order.every(function (id) { return unfolded[id]; }) ? T('Fold all') : T('Show all boards');
+  }
+  /* Who gets an app, in its card: all accounts (public on every board it is published for - what the switches below do
+   * a board at a time), or the chosen ones: the accounts it is given to, listed here, one added by its address. The
+   * list is the account server's and is asked for when the card is opened; without its call (a server from before it,
+   * or somebody not on its list) the card has the choice alone. */
+  var givenN = null;                                // app id -> how many accounts it is given to; null: not known here
+  var givenTo = {};                                 // app id -> { emails, at, total }: the part of them its card shows
+  function whoGets(id, list) {
+    var box = el('div', 'store-who'), name = list[0].name, pub = list.filter(function (a) { return a.public; }).length;
+    var boards = list.map(function (a) { return a.board; }).join(', '), n = givenN ? givenN[id] || 0 : 0;
+    var pick = el('fieldset', 'store-pick');
+    pick.appendChild(el('legend', null, T('Who gets it')));
+    [[true, 'All accounts', pub === list.length], [false, 'Chosen accounts only', !pub]].forEach(function (o) {
+      var l = el('label'), r = el('input');
+      r.type = 'radio';
+      r.name = 'desk-who-' + id;
+      r.checked = o[2];
+      r.addEventListener('change', function () {
+        if (!confirm(o[0] ? T('Show {0} to all accounts - every device of these boards: {1}?', name, boards)
+          : T('Show {0} only to the accounts it is given to ({1} now)? Other devices are no longer offered it or its updates; one that has it keeps it.', name, givenN ? n : '?'))) {
+          drawStore();
+          return;
+        }
+        pick.disabled = true;
+        storeCall('/public', { board: '*', id: id, public: o[0] });
+      });
+      l.appendChild(r);
+      l.appendChild(document.createTextNode(' ' + T(o[1])));
+      pick.appendChild(l);
+    });
+    box.appendChild(pick);
+    if (pub && pub < list.length) box.appendChild(el('p', 'muted', T('Public on {0} of {1} boards', pub, list.length)));
+    if (!givenN) return box;
+    if (pub === list.length) box.appendChild(el('p', 'muted', T('Every device is offered it. The accounts below count once it is not public.')));
+    var has = givenTo[id];
+    box.appendChild(el('p', null, n ? T('Given to {0} account(s)', n) : T('Not given to any account yet.')));
+    if (has) {
+      var chips = el('div');
+      has.emails.forEach(function (email) {
+        var chip = el('span', 'desk-app store-mail', email), x = el('button', 'acct-link', '×');
+        x.type = 'button';
+        x.title = T('Take {0} from {1}', id, email);
+        x.setAttribute('aria-label', x.title);
+        x.addEventListener('click', function () {
+          if (!confirm(T('Take {0} from {1}? Its devices no longer list it in Get apps (one that has it keeps it).', id, email))) return;
+          x.disabled = true;
+          giveHere(id, email, false).then(function () { x.disabled = false; });
+        });
+        chip.appendChild(x);
+        chips.appendChild(chip);
+      });
+      box.appendChild(chips);
+      var more = el('p', 'muted');
+      if (has.total) pager(more, has.at, has.emails.length, has.total, '', function (at) { loadGiven(id, at); });
+      if (more.childNodes.length) box.appendChild(more);
+    }
+    var form = el('form', 'store-give'), mail = el('input'), go = el('button', 'btn small', T('Give'));
+    form.noValidate = true;
+    mail.type = 'email';
+    mail.maxLength = 254;
+    mail.placeholder = 'someone@example.com';
+    mail.setAttribute('list', 'desk-store-emails');
+    mail.setAttribute('aria-label', T('Give {0} to an account: email', name));
+    mail.addEventListener('input', hints(mail, 'desk-store-emails'));
+    go.type = 'submit';
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!mail.value.trim()) { mail.focus(); return; }
+      go.disabled = true;
+      giveHere(id, mail.value.trim(), true).then(function () { go.disabled = false; });
+    });
+    form.appendChild(mail);
+    form.appendChild(go);
+    box.appendChild(form);
+    return box;
+  }
+  function giveHere(id, email, yes) {               // an address that is refused stays in its field: nothing is drawn again
+    $('desk-store-err').textContent = '';
+    return give(email, id, yes).catch(function (x) { $('desk-give-err').textContent = ''; $('desk-store-err').textContent = x.message; });
+  }
+  function loadGiven(id, at) {
+    return api(ACCOUNT, 'POST', '/admin/find', { app: id, offset: at, limit: PAGE }).then(function (r) {
+      if (!r.accounts.length && r.total && at) return loadGiven(id, Math.floor((r.total - 1) / PAGE) * PAGE);          // the list got shorter: its last page
+      givenTo[id] = { emails: r.accounts.map(function (a) { return a.email; }), at: at, total: r.total };
+      if (givenN) givenN[id] = r.total;
+      drawStore();
+    }, function (x) { $('desk-store-err').textContent = x.message; });
+  }
+  /* the numbers again, and the lists of the open cards: at the start, at Reload, after an app was given or taken */
+  function loadGivenAll() {
+    return api(ACCOUNT, 'GET', '/admin/given').then(function (r) {
+      givenN = r.apps;
+      Object.keys(givenTo).forEach(function (id) { if (!unfolded[id]) delete givenTo[id]; });    // asked for again when opened
+      Object.keys(unfolded).forEach(function (id) { if (unfolded[id]) loadGiven(id, givenTo[id] ? givenTo[id].at : 0); });
+      drawStore();
+    }, function () { givenN = null; givenTo = {}; drawStore(); });
   }
   function storeHas(r) {
     storeApps = r.apps;
@@ -534,7 +646,7 @@
     ids.forEach(function (id) { unfolded[id] = !all; });
     drawStore();
   });
-  $('desk-store-reload').addEventListener('click', loadStore);
+  $('desk-store-reload').addEventListener('click', function () { loadStore(); loadGivenAll(); });
 
   // ---------------------------------------------------------------- apps given to accounts (the account server's)
 
@@ -641,19 +753,22 @@
     });
     $('desk-apps-count').textContent = T('{0} account(s) · {1} with apps of their own', acctCount, acctGiven);
     pager($('desk-apps-more'), acctAt, accounts.length, acctTotal, all || find ? T('No account here.') : T('No account has an app of its own yet.'), loadAccounts);
-    if (!$('desk-give-email').value.trim()) emails(acctAll || accounts);
+    if (!$('desk-give-email').value.trim()) emails('desk-emails', acctAll || accounts);
   }
-  /* the addresses the Give form offers: the accounts shown - and, as one is typed, those the server finds for it */
-  function emails(list) {
-    var box = $('desk-emails');
+  /* the addresses a Give form offers (its datalist): the accounts shown - and, as one is typed, those the server finds */
+  function emails(id, list) {
+    var box = $(id);
     box.replaceChildren();
     list.slice(0, MAX_ROWS).forEach(function (a) { var o = el('option'); o.value = a.email; box.appendChild(o); });
   }
-  $('desk-give-email').addEventListener('input', soon(function () {
-    var typed = $('desk-give-email').value.trim();
-    if (acctAll || typed.length < 2) return;
-    api(ACCOUNT, 'POST', '/admin/find', { q: typed, limit: 8 }).then(function (r) { emails(r.accounts); }, function () { /* no hints then */ });
-  }));
+  function hints(field, id) {
+    return soon(function () {
+      var typed = field.value.trim();
+      if (acctAll || typed.length < 2) return;
+      api(ACCOUNT, 'POST', '/admin/find', { q: typed, limit: 8 }).then(function (r) { emails(id, r.accounts); }, function () { /* no hints then */ });
+    });
+  }
+  $('desk-give-email').addEventListener('input', hints($('desk-give-email'), 'desk-emails'));
   /* ---- managing an account (the account server's admin calls: a server from before them has no lastLogin) */
   var shown = {};                                   // email -> its devices, while the row is open
   function manage(a) {
@@ -682,6 +797,7 @@
       $('desk-give-err').textContent = '';
       api(ACCOUNT, 'POST', '/admin/account', { email: a.email, action: action }).then(function () {
         if (action === 'delete') { delete shown[a.email]; delete shownProjects[a.email]; }
+        if (action === 'delete' && givenN) loadGivenAll();
         if (action === 'reset') say(T('A new-password mail is on its way to {0}.', a.email));
         loadAccounts();
       }, function (x) { $('desk-give-err').textContent = x.message; });
@@ -804,6 +920,7 @@
       accounts.forEach(function (a) { if (a.email === r.email) a.apps = r.apps; });
       drawAccounts();
       loadAccounts();                               // the numbers at the top, and an account that is not on this page
+      if (givenN) loadGivenAll();                   // ... and the app's card on the Apps tab
       return r;
     }, function (x) { $('desk-give-err').textContent = x.message; throw x; });
   }

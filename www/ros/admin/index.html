@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#0A0E17">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
-<link rel="stylesheet" href="../assets/site.css?v=58e66e9823">
+<link rel="stylesheet" href="../assets/site.css?v=8a407e49c2">
 <script>try{var t=localStorage.getItem('ros-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -119,8 +119,8 @@
       <div class="tab-pane" id="tab-store" hidden>
       <div id="desk-store" hidden>
         <h2>Apps on the update server <span class="muted desk-count" id="desk-store-count"></span></h2>
-        <p class="muted">Public: in Settings › Apps › Get apps on every device of that board. Not public: only on the
-          devices of accounts it is given to (Accounts).</p>
+        <p class="muted">Open an app to choose who gets it: all accounts, or only the chosen ones. Public: in Settings ›
+          Apps › Get apps on every device of that board.</p>
         <div class="acct-row desk-tools store-bar">
           <input id="desk-store-find" type="search" placeholder="Search apps and boards" aria-label="Find an app">
           <label class="btn primary store-add" id="desk-up" hidden>+ New app or version
@@ -141,6 +141,7 @@
             <button type="button" class="btn" id="desk-up-cancel">Cancel</button></div>
         </div>
         <div class="store-grid" id="desk-store-list"></div>
+        <datalist id="desk-store-emails"></datalist>
         <p class="muted" id="desk-store-more"></p>
       </div>
       </div>
@@ -194,7 +195,7 @@
     </div>
   </div>
 </section>
-<script src="../assets/keydesk.js?v=21df0fd5dd"></script>
+<script src="../assets/keydesk.js?v=70dd9dd007"></script>
 
 </main>
 <footer class="foot">
